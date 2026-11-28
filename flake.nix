@@ -29,6 +29,9 @@
     , flake-utils
     , ...
     }:
+    let
+      ghostModule = import ./.;
+    in
     flake-utils.lib.eachDefaultSystem (system:
     let
       lib = nixpkgs.lib;
@@ -65,7 +68,6 @@
         };
       allTests = lib.listToAttrs
         (lib.flatten (map (t: map (r: genTest t r) releases) testNames));
-      ghostModule = import ./.;
       optionsDoc =
         let
           eval = lib.evalModules {
@@ -161,17 +163,12 @@
 
     in
     {
-      nixosModules = rec {
-        ghost = ghostModule;
-        default = ghost;
-      };
-      nixosModule = self.nixosModules.default;
-      checks.${system} = allTests // { "pre-commit" = preCommit; };
-      hydraJobs.${system} = allTests // {
+      checks = allTests // { "pre-commit" = preCommit; };
+      hydraJobs = allTests // {
         documentation = documentation;
         "pre-commit" = preCommit;
       };
-      packages.${system} = {
+      packages = {
         inherit optionsDoc documentation;
         default = optionsDoc;
         ghost-mcp = pkgs.rustPlatform.buildRustPackage {
@@ -184,14 +181,14 @@
           cargoLock.lockFile = ./mcp/Cargo.lock;
         };
       };
-      defaultPackage.${system} = self.packages.${system}.default;
-      devShells.${system}.default = pkgs.mkShellNoCC {
+      defaultPackage = self.packages.${system}.default;
+      devShells.default = pkgs.mkShellNoCC {
         inputsFrom = [ documentation ];
         packages = with pkgs; [ glab ] ++ preCommit.enabledPackages;
         shellHook = preCommit.shellHook;
       };
-      devShell.${system} = self.devShells.${system}.default;
-      apps.${system} = {
+      devShell = self.devShells.${system}.default;
+      apps = {
         default = mkApp "ghost-show-docs" ''
           echo "Documentation derivation is available; build with:"
           echo "  nix build .#documentation"
@@ -262,7 +259,14 @@
           systemctl --user stop rspamd || true
         '';
       };
-    });
+    })
+    // {
+      nixosModules = rec {
+        ghost = ghostModule;
+        default = ghost;
+      };
+      nixosModule = self.nixosModules.default;
+    };
 }
 
 
