@@ -83,7 +83,7 @@ in
         "print('discover ok')\""
     )
     # Activation created the state directory, private.
-    machine.succeed("test $(stat -c %a /var/lib/ghost-mcp) = 700")
+    machine.succeed("test $(stat -Lc %a /var/lib/ghost-mcp) = 700")
     # The exported Ghost configuration names the campaign identity.
     machine.succeed("grep -q campaign@example.com $(systemctl show ghost-mcp@.service -p Environment --value | tr ' ' '\\n' | grep GHOST_MCP_GHOST_CONFIG | cut -d= -f2)")
   '';
