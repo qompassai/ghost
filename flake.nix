@@ -48,7 +48,7 @@
           pkgs = nixpkgs-25_05.legacyPackages.${system};
         }
       ];
-      testNames = [ "clamav" "external" "internal" "ldap" "mcp" "mcp-system" "multiple" ];
+      testNames = [ "clamav" "external" "internal" "ldap" "mcp" "mcp-system" "mcp-user" "multiple" ];
       genTest = testName: release:
         let
           pkgsR = release.pkgs;
