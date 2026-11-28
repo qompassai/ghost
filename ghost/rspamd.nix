@@ -4,7 +4,7 @@
 ####################################################
 { config, pkgs, lib, ... }:
 let
-  xdgRuntime = ["$XDG_RUNTIME_DIR"];
+  xdgRuntime = "$XDG_RUNTIME_DIR";
   cfg = config.ghost;
   postfixCfg = config.services.postfix;
   rspamdCfg = config.services.rspamd;
