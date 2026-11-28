@@ -178,7 +178,7 @@ in
           recipient_delimiter = cfg.recipientDelimiter;
           smtpd_banner = "${fqdn} ESMTP NO UCE";
           disable_vrfy_command = true;
-          message_size_limit = toString cfg.messageSizeLimit;
+          message_size_limit = cfg.messageSizeLimit;
           virtual_uid_maps = "static:5000";
           virtual_gid_maps = "static:5000";
           virtual_mailbox_base = mailDirectory;
