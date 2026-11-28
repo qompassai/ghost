@@ -63,8 +63,8 @@ in
     machine.wait_for_unit("ghost-mcp.socket")
     machine.succeed("ghost-mcp version | grep -q ghost-mcp")
     # The unit carries the estate hardening posture.
-    machine.succeed("systemctl cat ghost-mcp.service | grep -q ProtectSystem=strict")
-    machine.succeed("systemctl cat ghost-mcp.service | grep -q NoNewPrivileges=true")
+    machine.succeed("systemctl cat ghost-mcp@.service | grep -q ProtectSystem=strict")
+    machine.succeed("systemctl cat ghost-mcp@.service | grep -q NoNewPrivileges=true")
     # A discover call through the socket answers in the modern era only.
     machine.succeed(
         "python3 -c \""
@@ -85,6 +85,6 @@ in
     # Activation created the state directory, private.
     machine.succeed("test $(stat -c %a /var/lib/ghost-mcp) = 700")
     # The exported Ghost configuration names the campaign identity.
-    machine.succeed("grep -q campaign@example.com $(systemctl show ghost-mcp.service -p Environment --value | tr ' ' '\\n' | grep GHOST_MCP_GHOST_CONFIG | cut -d= -f2)")
+    machine.succeed("grep -q campaign@example.com $(systemctl show ghost-mcp@.service -p Environment --value | tr ' ' '\\n' | grep GHOST_MCP_GHOST_CONFIG | cut -d= -f2)")
   '';
 }

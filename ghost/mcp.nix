@@ -103,7 +103,7 @@ in
       };
     };
 
-    systemd.services.ghost-mcp = {
+    systemd.services."ghost-mcp@" = {
       description = "Ghost MCP server (anti-data-broker tooling)";
       # The hardening posture mirrors ghost's own units (see the rspamd
       # reporter in ghost/rspamd.nix), with one deliberate difference: no
