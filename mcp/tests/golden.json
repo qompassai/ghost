@@ -1,0 +1,778 @@
+{
+ "app_letters": {
+  "all": {
+   "body": "To the privacy contact at Test Platform,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder Article 17(1) of the General Data Protection Regulation, I request erasure of the personal data you hold about me, and under Article 21(1) and 21(2) I object to further processing, including for direct marketing. Article 12(3) requires a response without undue delay and in any event within one month; Article 17(2) requires you to inform other controllers to which you disclosed the data.\n\nThis request covers everything: any account registered to the email address below, everything in it, and any other personal information you hold about me. I understand that this closes the account and cannot be undone. If you need me to confirm it from inside the account, tell me how.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "subject": "GDPR Article 17 erasure and Article 21 objection from Avery Exampleton [req-00000001]"
+  },
+  "keep": {
+   "body": "To the privacy contact at Test Platform,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder Article 17(1) of the General Data Protection Regulation, I request erasure of the personal data you hold about me, and under Article 21(1) and 21(2) I object to further processing, including for direct marketing. Article 12(3) requires a response without undue delay and in any event within one month; Article 17(2) requires you to inform other controllers to which you disclosed the data.\n\nI am limiting this request. I hold or may hold an account with you, and I am not asking you to close it or to delete what I keep in it. Please apply the request above to the personal information you hold about me outside that account, such as information obtained from other companies, from other websites and apps, or from other people, and to any sale, sharing or use of my personal information for targeted advertising. If you hold nothing of that kind, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "subject": "GDPR Article 17 erasure and Article 21 objection from Avery Exampleton [req-00000001]"
+  }
+ },
+ "campaign": {
+  "chase_early": {
+   "complaints": [],
+   "reminders": []
+  },
+  "chase_late": {
+   "complaints": [
+    {
+     "broker": "Example Broker 1",
+     "how": "File at https://cppa.ca.gov/webapplications/complaint (anyone may complain; you do not need to live in California). The Attorney General also takes complaints: https://oag.ca.gov/contact/consumer-complaint-against-business-or-company",
+     "include": "Your original request (2025-01-01), anything the broker wrote back, and your reminder or final notice.",
+     "ref": "req-00000001",
+     "regulator": "the California Privacy Protection Agency",
+     "why": "refused twice and ignored the final notice"
+    }
+   ],
+   "reminders": []
+  },
+  "find": {
+   "brokers": [
+    {
+     "email": "privacy@broker1.example.com",
+     "from": "california registry",
+     "name": "Example Broker 1",
+     "status": "already asked",
+     "website": "https://broker1.example.com"
+    },
+    {
+     "email": "privacy@broker10.example.com",
+     "from": "california registry",
+     "name": "Example Broker 10",
+     "status": "already asked",
+     "website": "https://broker10.example.com"
+    },
+    {
+     "email": "privacy@broker11.example.com",
+     "from": "california registry",
+     "name": "Example Broker 11",
+     "status": "already asked",
+     "website": "https://broker11.example.com"
+    },
+    {
+     "email": "privacy@broker12.example.com",
+     "from": "california registry",
+     "name": "Example Broker 12",
+     "status": "not asked yet",
+     "website": "https://broker12.example.com"
+    },
+    {
+     "email": "privacy@broker13.example.com",
+     "from": "california registry",
+     "name": "Example Broker 13",
+     "status": "not asked yet",
+     "website": "https://broker13.example.com"
+    },
+    {
+     "email": "privacy@broker14.example.com",
+     "from": "california registry",
+     "name": "Example Broker 14",
+     "status": "not asked yet",
+     "website": "https://broker14.example.com"
+    },
+    {
+     "email": "privacy@broker15.example.com",
+     "from": "california registry",
+     "name": "Example Broker 15",
+     "status": "not asked yet",
+     "website": "https://broker15.example.com"
+    },
+    {
+     "email": "privacy@broker16.example.com",
+     "from": "california registry",
+     "name": "Example Broker 16",
+     "status": "not asked yet",
+     "website": "https://broker16.example.com"
+    },
+    {
+     "email": "privacy@broker17.example.com",
+     "from": "california registry",
+     "name": "Example Broker 17",
+     "status": "not asked yet",
+     "website": "https://broker17.example.com"
+    },
+    {
+     "email": "privacy@broker18.example.com",
+     "from": "california registry",
+     "name": "Example Broker 18",
+     "status": "not asked yet",
+     "website": "https://broker18.example.com"
+    },
+    {
+     "email": "privacy@broker19.example.com",
+     "from": "california registry",
+     "name": "Example Broker 19",
+     "status": "not asked yet",
+     "website": "https://broker19.example.com"
+    }
+   ],
+   "matching": 11
+  },
+  "import_counts": {
+   "in_registry": 30,
+   "new": 30,
+   "with_email": 30
+  },
+  "letters": [
+   {
+    "body": "To the privacy contact at Example Broker 1,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+    "ref": "req-00000001",
+    "subject": "California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000001]",
+    "to": "privacy@broker1.example.com"
+   },
+   {
+    "body": "To the privacy contact at Example Broker 10,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000002.\n\nAvery Exampleton",
+    "ref": "req-00000002",
+    "subject": "California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000002]",
+    "to": "privacy@broker10.example.com"
+   },
+   {
+    "body": "To the privacy contact at Example Broker 11,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000003.\n\nAvery Exampleton",
+    "ref": "req-00000003",
+    "subject": "California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000003]",
+    "to": "privacy@broker11.example.com"
+   }
+  ],
+  "more": [
+   "You live in California, so use the state's own free service as well: DROP, at https://privacy.ca.gov/drop/ . One request there reaches every data broker registered in California, and they have to check it again at least every 45 days. It asks for your name, date of birth and ZIP code. This tool still covers brokers registered elsewhere, and it reads and answers what brokers write back.",
+   "Turn on Global Privacy Control in your browser; Brave, DuckDuckGo and Firefox have it built in. California says covered businesses must honour it as your request not to sell or share your data. https://oag.ca.gov/privacy/ccpa/gpc",
+   "Stop sales calls: the National Do Not Call Registry is free and never expires. Register online, or by phone from the number you want listed. It does not stop scammers. https://consumer.ftc.gov/articles/national-do-not-call-registry-faqs",
+   "Freeze your credit: free at Equifax, Experian and TransUnion, each one separately. Nobody can open a new credit account in your name until you lift it. https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts",
+   "Identity stolen? Report it to the FTC and get a free recovery plan with the letters already filled in. https://consumer.ftc.gov/articles/what-know-about-identity-theft"
+  ],
+  "reminder": {
+   "body": "To the privacy contact at Example Broker 12,\n\nI sent you a privacy request on 2024-11-20 (reference req-00000004). That was 50 days ago and I have no answer.\n\nPlease act on it now and confirm the action taken and the date, or state the specific reason any part is declined. If you hold no record matching the details in that request, a reply saying so settles it.\n\nAvery Exampleton",
+   "broker": "Example Broker 12",
+   "draft": "<HOME>/outbox/req-00000004-reminder.eml",
+   "ref": "req-00000004",
+   "subject": "Re: California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000004]",
+   "to": "privacy@broker12.example.com"
+  },
+  "reply_done": {
+   "answer": null,
+   "broker": "Example Broker 10",
+   "kind": "done",
+   "meaning": "They say it is done. A broker saying so is a claim, not proof, but it is the answer you wanted.",
+   "ref": "req-00000002"
+  },
+  "reply_form": {
+   "answer": null,
+   "broker": "Example Broker 11",
+   "form": "https://broker11.example.com/privacy",
+   "kind": "use_form",
+   "meaning": "They want you to use their web form. You already asked in writing; they just prefer a form with a CAPTCHA. It is on your forms page now: run \"forms\".",
+   "ref": "req-00000003"
+  },
+  "reply_id_1": {
+   "answer": {
+    "body": "To the privacy contact at Example Broker 1,\n\nThis concerns my privacy request req-00000001 of 2025-01-01.\n\nYou have asked for an identity document. I do not agree to send one. Please verify this request from the details already provided and the information you hold. At the least, act on it as a request to stop publishing, selling and sharing the personal information that matches those details; that part discloses nothing to the requester. If you will not act without a document, reply stating the specific legal requirement you rely on.\n\nCalifornia's regulations (11 CCR section 7026) do not allow a business to require a verifiable consumer request for an opt-out of sale or sharing.\n\nAvery Exampleton",
+    "draft": "<HOME>/outbox/req-00000001-answer-wants_id.eml",
+    "kind": "wants_id",
+    "subject": "Re: California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000001]",
+    "to": "privacy@broker1.example.com"
+   },
+   "broker": "Example Broker 1",
+   "kind": "wants_id",
+   "meaning": "They want your ID. A company that sells personal data wants more personal data. No.",
+   "ref": "req-00000001"
+  },
+  "reply_id_2": {
+   "answer": {
+    "body": "To the privacy contact at Example Broker 1,\n\nThis concerns my privacy request req-00000001 of 2025-01-01. You have declined it again.\n\nI would like to settle this with you directly. Please act on the request, or reply with a way to verify it that I can complete by email, by 2025-01-08.\n\nIf the request is still refused after that date, I will file a complaint about this refusal with the California Privacy Protection Agency and will include this request and your replies.\n\nIf you hold no record matching the details I provided, a reply saying so settles this request.\n\nAvery Exampleton",
+    "draft": "<HOME>/outbox/req-00000001-final-notice.eml",
+    "kind": "final_notice",
+    "subject": "Re: California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000001]",
+    "to": "privacy@broker1.example.com"
+   },
+   "broker": "Example Broker 1",
+   "kind": "wants_id",
+   "meaning": "They want your ID. A company that sells personal data wants more personal data. No.",
+   "ref": "req-00000001"
+  },
+  "skip": {
+   "brokers": [
+    "Example Broker 2",
+    "Example Broker 20",
+    "Example Broker 21",
+    "Example Broker 22",
+    "Example Broker 23",
+    "Example Broker 24",
+    "Example Broker 25",
+    "Example Broker 26",
+    "Example Broker 27",
+    "Example Broker 28",
+    "Example Broker 29"
+   ],
+   "skipped_now": true
+  },
+  "status": {
+   "brokers_known": 30,
+   "brokers_with_email": 30,
+   "by_state": {
+    "refused twice": 1,
+    "they say deleted": 1,
+    "they want their form filled in": 1
+   },
+   "note": "A sent letter is not a deletion. \"Done\" means the broker said so.",
+   "overdue": 0,
+   "requests": 3,
+   "you": "Avery Exampleton"
+  }
+ },
+ "classify": [
+  [
+   "Your information has been deleted from our systems.",
+   "done"
+  ],
+  [
+   "We have removed your records and opted you out of future sales.",
+   "done"
+  ],
+  [
+   "We were unable to locate any records matching the information provided.",
+   "no_record"
+  ],
+  [
+   "To proceed, please send a copy of your government-issued photo ID.",
+   "wants_id"
+  ],
+  [
+   "Please submit your request through our privacy portal.",
+   "use_form"
+  ],
+  [
+   "This mailbox does not accept privacy requests by email.",
+   "use_form"
+  ],
+  [
+   "We need additional information to locate your record.",
+   "wants_details"
+  ],
+  [
+   "We are unable to process your request.",
+   "refused"
+  ],
+  [
+   "Your request has been denied.",
+   "refused"
+  ],
+  [
+   "Thank you for contacting us. We have received your request. Ticket 48213.",
+   "received"
+  ],
+  [
+   "Greetings from the support team.",
+   "unclear"
+  ],
+  [
+   "We do not have sufficient information to verify your identity. Please provide additional information.",
+   "wants_details"
+  ],
+  [
+   "Your data will be deleted within 45 days.",
+   "received"
+  ],
+  [
+   "Your request cannot be completed at this time.",
+   "refused"
+  ],
+  [
+   "We have not deleted your data because we could not verify you.",
+   "refused"
+  ],
+  [
+   "Unfortunately your information cannot be removed.",
+   "refused"
+  ],
+  [
+   "We have no record of you in our systems.",
+   "no_record"
+  ],
+  [
+   "We do not hold any personal information about you.",
+   "no_record"
+  ],
+  [
+   "To opt out, please visit https://example.com/optout",
+   "use_form"
+  ],
+  [
+   "Please click the link below to verify your email address and confirm your request.",
+   "click_link"
+  ],
+  [
+   "Your information has been deleted. If you need additional information, contact us.",
+   "done"
+  ],
+  [
+   "We will be in touch once all necessary actions have been completed.",
+   "received"
+  ],
+  [
+   "We will contact you if we need any additional information.",
+   "received"
+  ],
+  [
+   "You do not need to fill in the opt-out form.",
+   "unclear"
+  ],
+  [
+   "It has not been completed yet. Our team will email you when it is done.",
+   "received"
+  ],
+  [
+   "After review, your information has been deleted.",
+   "done"
+  ],
+  [
+   "If you want us to proceed, please send a copy of your passport.",
+   "wants_id"
+  ],
+  [
+   "Once you provide additional information, we will continue.",
+   "wants_details"
+  ],
+  [
+   "You do not need to call us. Please submit your request through our privacy portal.",
+   "use_form"
+  ],
+  [
+   "Your information has been deleted. Questions? Write to privacy@example.com instead of replying.",
+   "done"
+  ],
+  [
+   "This mailbox is not monitored. Please use our web form.",
+   "use_form"
+  ],
+  [
+   "We have received your request and will respond within 45 days.",
+   "received"
+  ],
+  [
+   "Hi, Thank you for contacting us. We're writing to confirm that we have received your privacy request and have begun processing it in accordance with applicable privacy regulations. Our team is now working on your request, and we will be in touch if we need any additional information from you or once all necessary actions have been completed. If you have any questions or need additional assistance, please feel free to contact us. Reference Code: 0000. Regards, Privacy Officer",
+   "received"
+  ],
+  [
+   "Thank you for following up, and we apologize for the delay in getting back to you. Here is where your request stands. The deletion request we submitted for you on November 26 is on file with our Data Privacy team under reference #0000. It has not been completed yet, so your information can still appear on our site until it is. You do not need to submit another request or fill in the opt-out form. The request on file covers it. Our Data Privacy team will email you directly once it is completed, or if they need anything more from you to verify the request. We are closing this ticket only because your question has been answered. Your removal request itself stays open with the Data Privacy team under reference #0000.",
+   "received"
+  ]
+ ],
+ "gather": {
+  "brokers": {
+   "ca-1": {
+    "email": "privacy@broker1.example.com",
+    "name": "Example Broker 1",
+    "rights_url": "https://broker1.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker1.example.com"
+   },
+   "ca-10": {
+    "email": "privacy@broker10.example.com",
+    "name": "Example Broker 10",
+    "rights_url": "https://broker10.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker10.example.com"
+   },
+   "ca-11": {
+    "email": "privacy@broker11.example.com",
+    "name": "Example Broker 11",
+    "rights_url": "https://broker11.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker11.example.com"
+   },
+   "ca-12": {
+    "email": "privacy@broker12.example.com",
+    "name": "Example Broker 12",
+    "rights_url": "https://broker12.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker12.example.com"
+   },
+   "ca-13": {
+    "email": "privacy@broker13.example.com",
+    "name": "Example Broker 13",
+    "rights_url": "https://broker13.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker13.example.com"
+   },
+   "ca-14": {
+    "email": "privacy@broker14.example.com",
+    "name": "Example Broker 14",
+    "rights_url": "https://broker14.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker14.example.com"
+   },
+   "ca-15": {
+    "email": "privacy@broker15.example.com",
+    "name": "Example Broker 15",
+    "rights_url": "https://broker15.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker15.example.com"
+   },
+   "ca-16": {
+    "email": "privacy@broker16.example.com",
+    "name": "Example Broker 16",
+    "rights_url": "https://broker16.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker16.example.com"
+   },
+   "ca-17": {
+    "email": "privacy@broker17.example.com",
+    "name": "Example Broker 17",
+    "rights_url": "https://broker17.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker17.example.com"
+   },
+   "ca-18": {
+    "email": "privacy@broker18.example.com",
+    "name": "Example Broker 18",
+    "rights_url": "https://broker18.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker18.example.com"
+   },
+   "ca-19": {
+    "email": "privacy@broker19.example.com",
+    "name": "Example Broker 19",
+    "rights_url": "https://broker19.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker19.example.com"
+   },
+   "ca-2": {
+    "email": "privacy@broker2.example.com",
+    "name": "Example Broker 2",
+    "rights_url": "https://broker2.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker2.example.com"
+   },
+   "ca-20": {
+    "email": "privacy@broker20.example.com",
+    "name": "Example Broker 20",
+    "rights_url": "https://broker20.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker20.example.com"
+   },
+   "ca-21": {
+    "email": "privacy@broker21.example.com",
+    "name": "Example Broker 21",
+    "rights_url": "https://broker21.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker21.example.com"
+   },
+   "ca-22": {
+    "email": "privacy@broker22.example.com",
+    "name": "Example Broker 22",
+    "rights_url": "https://broker22.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker22.example.com"
+   },
+   "ca-23": {
+    "email": "privacy@broker23.example.com",
+    "name": "Example Broker 23",
+    "rights_url": "https://broker23.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker23.example.com"
+   },
+   "ca-24": {
+    "email": "privacy@broker24.example.com",
+    "name": "Example Broker 24",
+    "rights_url": "https://broker24.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker24.example.com"
+   },
+   "ca-25": {
+    "email": "privacy@broker25.example.com",
+    "name": "Example Broker 25",
+    "rights_url": "https://broker25.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker25.example.com"
+   },
+   "ca-26": {
+    "email": "privacy@broker26.example.com",
+    "name": "Example Broker 26",
+    "rights_url": "https://broker26.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker26.example.com"
+   },
+   "ca-27": {
+    "email": "privacy@broker27.example.com",
+    "name": "Example Broker 27",
+    "rights_url": "https://broker27.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker27.example.com"
+   },
+   "ca-28": {
+    "email": "privacy@broker28.example.com",
+    "name": "Example Broker 28",
+    "rights_url": "https://broker28.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker28.example.com"
+   },
+   "ca-29": {
+    "email": "privacy@broker29.example.com",
+    "name": "Example Broker 29",
+    "rights_url": "https://broker29.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker29.example.com"
+   },
+   "ca-3": {
+    "email": "privacy@broker3.example.com",
+    "name": "Example Broker 3",
+    "rights_url": "https://broker3.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker3.example.com"
+   },
+   "ca-30": {
+    "email": "privacy@broker30.example.com",
+    "name": "Example Broker 30",
+    "rights_url": "https://broker30.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker30.example.com"
+   },
+   "ca-4": {
+    "email": "privacy@broker4.example.com",
+    "name": "Example Broker 4",
+    "rights_url": "https://broker4.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker4.example.com"
+   },
+   "ca-5": {
+    "email": "privacy@broker5.example.com",
+    "name": "Example Broker 5",
+    "rights_url": "https://broker5.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker5.example.com"
+   },
+   "ca-6": {
+    "email": "privacy@broker6.example.com",
+    "name": "Example Broker 6",
+    "rights_url": "https://broker6.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker6.example.com"
+   },
+   "ca-7": {
+    "email": "privacy@broker7.example.com",
+    "name": "Example Broker 7",
+    "rights_url": "https://broker7.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker7.example.com"
+   },
+   "ca-8": {
+    "email": "privacy@broker8.example.com",
+    "name": "Example Broker 8",
+    "rights_url": "https://broker8.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker8.example.com"
+   },
+   "ca-9": {
+    "email": "privacy@broker9.example.com",
+    "name": "Example Broker 9",
+    "rights_url": "https://broker9.example.com/privacy",
+    "source": "california registry",
+    "website": "https://broker9.example.com"
+   },
+   "or-data-00009": {
+    "email": "optout@broker7.example.com",
+    "name": "Example Broker 7 LLC",
+    "rights_url": "https://broker7.example.com/dont_sell",
+    "same_as": "ca-7",
+    "source": "oregon registry",
+    "website": "broker7.example.com"
+   },
+   "or-data-00010": {
+    "email": "privacy@brandnew.example.com",
+    "name": "Brand New Broker LLC",
+    "rights_url": "brandnew.example.com",
+    "source": "oregon registry",
+    "website": "brandnew.example.com"
+   },
+   "or-data-00011": {
+    "email": "",
+    "name": "Form Only Broker Inc",
+    "rights_url": "formonly.example.com",
+    "source": "oregon registry",
+    "website": "formonly.example.com"
+   },
+   "tx-20240001": {
+    "email": "tx@brandnew.example.com",
+    "name": "Brand New Broker, LLC",
+    "rights_url": "https://brandnew.example.com/rights",
+    "same_as": "or-data-00010",
+    "source": "texas registry",
+    "website": "brandnew.example.com"
+   },
+   "tx-20240002": {
+    "email": "privacy@texasonly.example.com",
+    "name": "Texas Only Broker LLC",
+    "rights_url": "https://texasonly.example.com/optout",
+    "source": "texas registry",
+    "website": "www.texasonly.example.com"
+   }
+  },
+  "problems": [],
+  "sources": {
+   "ca": {
+    "brokers": 30,
+    "captured": "",
+    "etag": "\"v-ca\"",
+    "last_modified": "",
+    "name": "California Privacy Protection Agency data broker registry",
+    "page": "https://cppa.ca.gov/data_broker_registry/",
+    "url": "https://cppa.ca.gov/data_broker_registry/registry.csv"
+   },
+   "or": {
+    "brokers": 3,
+    "captured": "2025-01-01",
+    "etag": "",
+    "last_modified": "",
+    "name": "Oregon Division of Financial Regulation data broker registry",
+    "page": "https://dfr.oregon.gov/business/licensing/data-broker-registry",
+    "url": ""
+   },
+   "tx": {
+    "brokers": 2,
+    "captured": "2025-01-01",
+    "etag": "",
+    "last_modified": "",
+    "name": "Texas Secretary of State data broker registry",
+    "page": "https://www.sos.state.tx.us/statdoc/data-brokers.shtml",
+    "url": ""
+   }
+  }
+ },
+ "letters_by_place": {
+  "brazil": {
+   "body": "To the privacy contact at Example Broker,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder Article 18 of Brazil's General Data Protection Law (LGPD, Law No. 13,709/2018), I request the anonymization, blocking or elimination of my personal data that is unnecessary, excessive or processed in non-compliance with the Law (item IV), and the elimination of any personal data processed with my consent (item VI). I revoke any such consent (item IX). I also request information on the public and private entities with which you have shared my data (item VII). Under paragraph 2 of Article 18, I object to any processing carried out without my consent that does not comply with the Law. Under paragraph 4, if you cannot act on this at once, please reply stating that you are not the processing agent and naming that agent where possible, or giving the reasons of fact or law that prevent you.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "ref": "req-00000001",
+   "subject": "LGPD Article 18 elimination and objection request from Avery Exampleton [req-00000001]"
+  },
+  "california": {
+   "body": "To the privacy contact at Example Broker,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "ref": "req-00000001",
+   "subject": "California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000001]"
+  },
+  "canada_other": {
+   "body": "To the privacy contact at Example Broker,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the Personal Information Protection and Electronic Documents Act (PIPEDA), I withdraw any consent to your collection, use and disclosure of my personal information (Schedule 1, Principle 4.3.8) and ask that it be destroyed, erased or made anonymous (Principle 4.5.3). Under Principle 4.9 I also ask you to confirm what personal information you hold about me and its source. Section 8 of PIPEDA requires a written response not later than thirty days after this request is received; a request that is not answered in that time is treated as refused.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "ref": "req-00000001",
+   "subject": "PIPEDA withdrawal of consent and deletion request from Avery Exampleton [req-00000001]"
+  },
+  "eu": {
+   "body": "To the privacy contact at Example Broker,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder Article 17(1) of the General Data Protection Regulation, I request erasure of the personal data you hold about me, and under Article 21(1) and 21(2) I object to further processing, including for direct marketing. Article 12(3) requires a response without undue delay and in any event within one month; Article 17(2) requires you to inform other controllers to which you disclosed the data.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "ref": "req-00000001",
+   "subject": "GDPR Article 17 erasure and Article 21 objection from Avery Exampleton [req-00000001]"
+  },
+  "other": {
+   "body": "To the privacy contact at Example Broker,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder your privacy policy and any privacy law that applies where I live, I request that you delete the personal information you hold about me, stop publishing it, and confirm the action taken or the reason it is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "ref": "req-00000001",
+   "subject": "Deletion request under your privacy policy from Avery Exampleton [req-00000001]"
+  },
+  "quebec": {
+   "body": "To the privacy contact at Example Broker,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder section 28.1 of Quebec's Act respecting the protection of personal information in the private sector, I request that you cease disseminating my personal information and de-index any hyperlink attached to my name that gives access to it. Under sections 28 and 30, I also request correction or deletion of the information and a written response within 30 days.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "ref": "req-00000001",
+   "subject": "Quebec Law 25 cessation of dissemination request from Avery Exampleton [req-00000001]"
+  },
+  "uk": {
+   "body": "To the privacy contact at Example Broker,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder Article 17(1) of the UK General Data Protection Regulation and the Data Protection Act 2018, I request erasure of the personal data you hold about me, and under Article 21 I object to further processing, including for direct marketing. A response is required within one month of receipt.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "ref": "req-00000001",
+   "subject": "UK GDPR Article 17 erasure and Article 21 objection from Avery Exampleton [req-00000001]"
+  },
+  "us_other": {
+   "body": "To the privacy contact at Example Broker,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the privacy law of my state of residence and your own privacy policy, I request that you delete the personal information you hold about me and opt me out of the sale of personal information, targeted advertising and profiling. Please confirm the action taken or state the specific reason any part of this request is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton",
+   "ref": "req-00000001",
+   "subject": "State privacy law deletion and opt-out request from Avery Exampleton [req-00000001]"
+  }
+ },
+ "list_file_1": "{\n \"brokers\": {\n  \"ca-1\": {\n   \"email\": \"privacy@broker1.example.com\",\n   \"name\": \"Example Broker 1\",\n   \"rights_url\": \"https://broker1.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker1.example.com\"\n  },\n  \"ca-10\": {\n   \"email\": \"privacy@broker10.example.com\",\n   \"name\": \"Example Broker 10\",\n   \"rights_url\": \"https://broker10.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker10.example.com\"\n  },\n  \"ca-11\": {\n   \"email\": \"privacy@broker11.example.com\",\n   \"name\": \"Example Broker 11\",\n   \"rights_url\": \"https://broker11.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker11.example.com\"\n  },\n  \"ca-12\": {\n   \"email\": \"privacy@broker12.example.com\",\n   \"name\": \"Example Broker 12\",\n   \"rights_url\": \"https://broker12.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker12.example.com\"\n  },\n  \"ca-13\": {\n   \"email\": \"privacy@broker13.example.com\",\n   \"name\": \"Example Broker 13\",\n   \"rights_url\": \"https://broker13.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker13.example.com\"\n  },\n  \"ca-14\": {\n   \"email\": \"privacy@broker14.example.com\",\n   \"name\": \"Example Broker 14\",\n   \"rights_url\": \"https://broker14.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker14.example.com\"\n  },\n  \"ca-15\": {\n   \"email\": \"privacy@broker15.example.com\",\n   \"name\": \"Example Broker 15\",\n   \"rights_url\": \"https://broker15.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker15.example.com\"\n  },\n  \"ca-16\": {\n   \"email\": \"privacy@broker16.example.com\",\n   \"name\": \"Example Broker 16\",\n   \"rights_url\": \"https://broker16.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker16.example.com\"\n  },\n  \"ca-17\": {\n   \"email\": \"privacy@broker17.example.com\",\n   \"name\": \"Example Broker 17\",\n   \"rights_url\": \"https://broker17.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker17.example.com\"\n  },\n  \"ca-18\": {\n   \"email\": \"privacy@broker18.example.com\",\n   \"name\": \"Example Broker 18\",\n   \"rights_url\": \"https://broker18.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker18.example.com\"\n  },\n  \"ca-19\": {\n   \"email\": \"privacy@broker19.example.com\",\n   \"name\": \"Example Broker 19\",\n   \"rights_url\": \"https://broker19.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker19.example.com\"\n  },\n  \"ca-2\": {\n   \"email\": \"privacy@broker2.example.com\",\n   \"name\": \"Example Broker 2\",\n   \"rights_url\": \"https://broker2.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker2.example.com\"\n  },\n  \"ca-20\": {\n   \"email\": \"privacy@broker20.example.com\",\n   \"name\": \"Example Broker 20\",\n   \"rights_url\": \"https://broker20.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker20.example.com\"\n  },\n  \"ca-21\": {\n   \"email\": \"privacy@broker21.example.com\",\n   \"name\": \"Example Broker 21\",\n   \"rights_url\": \"https://broker21.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker21.example.com\"\n  },\n  \"ca-22\": {\n   \"email\": \"privacy@broker22.example.com\",\n   \"name\": \"Example Broker 22\",\n   \"rights_url\": \"https://broker22.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker22.example.com\"\n  },\n  \"ca-23\": {\n   \"email\": \"privacy@broker23.example.com\",\n   \"name\": \"Example Broker 23\",\n   \"rights_url\": \"https://broker23.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker23.example.com\"\n  },\n  \"ca-24\": {\n   \"email\": \"privacy@broker24.example.com\",\n   \"name\": \"Example Broker 24\",\n   \"rights_url\": \"https://broker24.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker24.example.com\"\n  },\n  \"ca-25\": {\n   \"email\": \"privacy@broker25.example.com\",\n   \"name\": \"Example Broker 25\",\n   \"rights_url\": \"https://broker25.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker25.example.com\"\n  },\n  \"ca-26\": {\n   \"email\": \"privacy@broker26.example.com\",\n   \"name\": \"Example Broker 26\",\n   \"rights_url\": \"https://broker26.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker26.example.com\"\n  },\n  \"ca-27\": {\n   \"email\": \"privacy@broker27.example.com\",\n   \"name\": \"Example Broker 27\",\n   \"rights_url\": \"https://broker27.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker27.example.com\"\n  },\n  \"ca-28\": {\n   \"email\": \"privacy@broker28.example.com\",\n   \"name\": \"Example Broker 28\",\n   \"rights_url\": \"https://broker28.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker28.example.com\"\n  },\n  \"ca-29\": {\n   \"email\": \"privacy@broker29.example.com\",\n   \"name\": \"Example Broker 29\",\n   \"rights_url\": \"https://broker29.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker29.example.com\"\n  },\n  \"ca-3\": {\n   \"email\": \"privacy@broker3.example.com\",\n   \"name\": \"Example Broker 3\",\n   \"rights_url\": \"https://broker3.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker3.example.com\"\n  },\n  \"ca-30\": {\n   \"email\": \"privacy@broker30.example.com\",\n   \"name\": \"Example Broker 30\",\n   \"rights_url\": \"https://broker30.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker30.example.com\"\n  },\n  \"ca-4\": {\n   \"email\": \"privacy@broker4.example.com\",\n   \"name\": \"Example Broker 4\",\n   \"rights_url\": \"https://broker4.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker4.example.com\"\n  },\n  \"ca-5\": {\n   \"email\": \"privacy@broker5.example.com\",\n   \"name\": \"Example Broker 5\",\n   \"rights_url\": \"https://broker5.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker5.example.com\"\n  },\n  \"ca-6\": {\n   \"email\": \"privacy@broker6.example.com\",\n   \"name\": \"Example Broker 6\",\n   \"rights_url\": \"https://broker6.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker6.example.com\"\n  },\n  \"ca-7\": {\n   \"email\": \"privacy@broker7.example.com\",\n   \"name\": \"Example Broker 7\",\n   \"rights_url\": \"https://broker7.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker7.example.com\"\n  },\n  \"ca-8\": {\n   \"email\": \"privacy@broker8.example.com\",\n   \"name\": \"Example Broker 8\",\n   \"rights_url\": \"https://broker8.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker8.example.com\"\n  },\n  \"ca-9\": {\n   \"email\": \"privacy@broker9.example.com\",\n   \"name\": \"Example Broker 9\",\n   \"rights_url\": \"https://broker9.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker9.example.com\"\n  },\n  \"or-data-00009\": {\n   \"email\": \"optout@broker7.example.com\",\n   \"name\": \"Example Broker 7 LLC\",\n   \"rights_url\": \"https://broker7.example.com/dont_sell\",\n   \"same_as\": \"ca-7\",\n   \"source\": \"oregon registry\",\n   \"website\": \"broker7.example.com\"\n  },\n  \"or-data-00010\": {\n   \"email\": \"privacy@brandnew.example.com\",\n   \"name\": \"Brand New Broker LLC\",\n   \"rights_url\": \"brandnew.example.com\",\n   \"source\": \"oregon registry\",\n   \"website\": \"brandnew.example.com\"\n  },\n  \"or-data-00011\": {\n   \"email\": \"\",\n   \"name\": \"Form Only Broker Inc\",\n   \"rights_url\": \"formonly.example.com\",\n   \"source\": \"oregon registry\",\n   \"website\": \"formonly.example.com\"\n  }\n },\n \"credit\": \"Broker list: California Privacy Protection Agency data broker registry; Oregon Division of Financial Regulation data broker registry; Texas Secretary of State data broker registry.\",\n \"sources\": {\n  \"ca\": {\n   \"brokers\": 30,\n   \"captured\": \"\",\n   \"etag\": \"\\\"v-ca\\\"\",\n   \"last_modified\": \"\",\n   \"name\": \"California Privacy Protection Agency data broker registry\",\n   \"page\": \"https://cppa.ca.gov/data_broker_registry/\",\n   \"url\": \"https://cppa.ca.gov/data_broker_registry/registry.csv\"\n  },\n  \"or\": {\n   \"brokers\": 3,\n   \"captured\": \"2025-01-01\",\n   \"etag\": \"\",\n   \"last_modified\": \"\",\n   \"name\": \"Oregon Division of Financial Regulation data broker registry\",\n   \"page\": \"https://dfr.oregon.gov/business/licensing/data-broker-registry\",\n   \"url\": \"\"\n  },\n  \"tx\": {\n   \"brokers\": 0,\n   \"captured\": \"\",\n   \"etag\": \"\",\n   \"last_modified\": \"\",\n   \"name\": \"Texas Secretary of State data broker registry\",\n   \"page\": \"https://www.sos.state.tx.us/statdoc/data-brokers.shtml\",\n   \"url\": \"\"\n  }\n }\n}\n",
+ "list_file_2": "{\n \"brokers\": {\n  \"ca-1\": {\n   \"email\": \"privacy@broker1.example.com\",\n   \"name\": \"Example Broker 1\",\n   \"rights_url\": \"https://broker1.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker1.example.com\"\n  },\n  \"ca-10\": {\n   \"email\": \"privacy@broker10.example.com\",\n   \"name\": \"Example Broker 10\",\n   \"rights_url\": \"https://broker10.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker10.example.com\"\n  },\n  \"ca-11\": {\n   \"email\": \"privacy@broker11.example.com\",\n   \"name\": \"Example Broker 11\",\n   \"rights_url\": \"https://broker11.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker11.example.com\"\n  },\n  \"ca-12\": {\n   \"email\": \"privacy@broker12.example.com\",\n   \"name\": \"Example Broker 12\",\n   \"rights_url\": \"https://broker12.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker12.example.com\"\n  },\n  \"ca-13\": {\n   \"email\": \"privacy@broker13.example.com\",\n   \"name\": \"Example Broker 13\",\n   \"rights_url\": \"https://broker13.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker13.example.com\"\n  },\n  \"ca-14\": {\n   \"email\": \"privacy@broker14.example.com\",\n   \"name\": \"Example Broker 14\",\n   \"rights_url\": \"https://broker14.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker14.example.com\"\n  },\n  \"ca-15\": {\n   \"email\": \"privacy@broker15.example.com\",\n   \"name\": \"Example Broker 15\",\n   \"rights_url\": \"https://broker15.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker15.example.com\"\n  },\n  \"ca-16\": {\n   \"email\": \"privacy@broker16.example.com\",\n   \"name\": \"Example Broker 16\",\n   \"rights_url\": \"https://broker16.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker16.example.com\"\n  },\n  \"ca-17\": {\n   \"email\": \"privacy@broker17.example.com\",\n   \"name\": \"Example Broker 17\",\n   \"rights_url\": \"https://broker17.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker17.example.com\"\n  },\n  \"ca-18\": {\n   \"email\": \"privacy@broker18.example.com\",\n   \"name\": \"Example Broker 18\",\n   \"rights_url\": \"https://broker18.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker18.example.com\"\n  },\n  \"ca-19\": {\n   \"email\": \"privacy@broker19.example.com\",\n   \"name\": \"Example Broker 19\",\n   \"rights_url\": \"https://broker19.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker19.example.com\"\n  },\n  \"ca-2\": {\n   \"email\": \"privacy@broker2.example.com\",\n   \"name\": \"Example Broker 2\",\n   \"rights_url\": \"https://broker2.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker2.example.com\"\n  },\n  \"ca-20\": {\n   \"email\": \"privacy@broker20.example.com\",\n   \"name\": \"Example Broker 20\",\n   \"rights_url\": \"https://broker20.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker20.example.com\"\n  },\n  \"ca-21\": {\n   \"email\": \"privacy@broker21.example.com\",\n   \"name\": \"Example Broker 21\",\n   \"rights_url\": \"https://broker21.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker21.example.com\"\n  },\n  \"ca-22\": {\n   \"email\": \"privacy@broker22.example.com\",\n   \"name\": \"Example Broker 22\",\n   \"rights_url\": \"https://broker22.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker22.example.com\"\n  },\n  \"ca-23\": {\n   \"email\": \"privacy@broker23.example.com\",\n   \"name\": \"Example Broker 23\",\n   \"rights_url\": \"https://broker23.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker23.example.com\"\n  },\n  \"ca-24\": {\n   \"email\": \"privacy@broker24.example.com\",\n   \"name\": \"Example Broker 24\",\n   \"rights_url\": \"https://broker24.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker24.example.com\"\n  },\n  \"ca-25\": {\n   \"email\": \"privacy@broker25.example.com\",\n   \"name\": \"Example Broker 25\",\n   \"rights_url\": \"https://broker25.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker25.example.com\"\n  },\n  \"ca-26\": {\n   \"email\": \"privacy@broker26.example.com\",\n   \"name\": \"Example Broker 26\",\n   \"rights_url\": \"https://broker26.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker26.example.com\"\n  },\n  \"ca-27\": {\n   \"email\": \"privacy@broker27.example.com\",\n   \"name\": \"Example Broker 27\",\n   \"rights_url\": \"https://broker27.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker27.example.com\"\n  },\n  \"ca-28\": {\n   \"email\": \"privacy@broker28.example.com\",\n   \"name\": \"Example Broker 28\",\n   \"rights_url\": \"https://broker28.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker28.example.com\"\n  },\n  \"ca-29\": {\n   \"email\": \"privacy@broker29.example.com\",\n   \"name\": \"Example Broker 29\",\n   \"rights_url\": \"https://broker29.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker29.example.com\"\n  },\n  \"ca-3\": {\n   \"email\": \"privacy@broker3.example.com\",\n   \"name\": \"Example Broker 3\",\n   \"rights_url\": \"https://broker3.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker3.example.com\"\n  },\n  \"ca-30\": {\n   \"email\": \"privacy@broker30.example.com\",\n   \"name\": \"Example Broker 30\",\n   \"rights_url\": \"https://broker30.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker30.example.com\"\n  },\n  \"ca-4\": {\n   \"email\": \"privacy@broker4.example.com\",\n   \"name\": \"Example Broker 4\",\n   \"rights_url\": \"https://broker4.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker4.example.com\"\n  },\n  \"ca-5\": {\n   \"email\": \"privacy@broker5.example.com\",\n   \"name\": \"Example Broker 5\",\n   \"rights_url\": \"https://broker5.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker5.example.com\"\n  },\n  \"ca-6\": {\n   \"email\": \"privacy@broker6.example.com\",\n   \"name\": \"Example Broker 6\",\n   \"rights_url\": \"https://broker6.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker6.example.com\"\n  },\n  \"ca-7\": {\n   \"email\": \"privacy@broker7.example.com\",\n   \"name\": \"Example Broker 7\",\n   \"rights_url\": \"https://broker7.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker7.example.com\"\n  },\n  \"ca-8\": {\n   \"email\": \"privacy@broker8.example.com\",\n   \"name\": \"Example Broker 8\",\n   \"rights_url\": \"https://broker8.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker8.example.com\"\n  },\n  \"ca-9\": {\n   \"email\": \"privacy@broker9.example.com\",\n   \"name\": \"Example Broker 9\",\n   \"rights_url\": \"https://broker9.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker9.example.com\"\n  },\n  \"or-data-00009\": {\n   \"email\": \"optout@broker7.example.com\",\n   \"name\": \"Example Broker 7 LLC\",\n   \"rights_url\": \"https://broker7.example.com/dont_sell\",\n   \"same_as\": \"ca-7\",\n   \"source\": \"oregon registry\",\n   \"website\": \"broker7.example.com\"\n  },\n  \"or-data-00010\": {\n   \"email\": \"privacy@brandnew.example.com\",\n   \"name\": \"Brand New Broker LLC\",\n   \"rights_url\": \"brandnew.example.com\",\n   \"source\": \"oregon registry\",\n   \"website\": \"brandnew.example.com\"\n  },\n  \"or-data-00011\": {\n   \"email\": \"\",\n   \"name\": \"Form Only Broker Inc\",\n   \"rights_url\": \"formonly.example.com\",\n   \"source\": \"oregon registry\",\n   \"website\": \"formonly.example.com\"\n  }\n },\n \"credit\": \"Broker list: California Privacy Protection Agency data broker registry; Oregon Division of Financial Regulation data broker registry; Texas Secretary of State data broker registry.\",\n \"sources\": {\n  \"ca\": {\n   \"brokers\": 30,\n   \"captured\": \"\",\n   \"etag\": \"\\\"v-ca\\\"\",\n   \"last_modified\": \"\",\n   \"name\": \"California Privacy Protection Agency data broker registry\",\n   \"page\": \"https://cppa.ca.gov/data_broker_registry/\",\n   \"url\": \"https://cppa.ca.gov/data_broker_registry/registry.csv\"\n  },\n  \"or\": {\n   \"brokers\": 3,\n   \"captured\": \"2025-01-01\",\n   \"etag\": \"\",\n   \"last_modified\": \"\",\n   \"name\": \"Oregon Division of Financial Regulation data broker registry\",\n   \"page\": \"https://dfr.oregon.gov/business/licensing/data-broker-registry\",\n   \"url\": \"\"\n  },\n  \"tx\": {\n   \"brokers\": 0,\n   \"captured\": \"\",\n   \"etag\": \"\",\n   \"last_modified\": \"\",\n   \"name\": \"Texas Secretary of State data broker registry\",\n   \"page\": \"https://www.sos.state.tx.us/statdoc/data-brokers.shtml\",\n   \"url\": \"\"\n  }\n }\n}\n",
+ "list_file_3": "{\n \"brokers\": {\n  \"ca-1\": {\n   \"email\": \"privacy@broker1.example.com\",\n   \"name\": \"Example Broker 1\",\n   \"rights_url\": \"https://broker1.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker1.example.com\"\n  },\n  \"ca-10\": {\n   \"email\": \"privacy@broker10.example.com\",\n   \"name\": \"Example Broker 10\",\n   \"rights_url\": \"https://broker10.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker10.example.com\"\n  },\n  \"ca-11\": {\n   \"email\": \"privacy@broker11.example.com\",\n   \"name\": \"Example Broker 11\",\n   \"rights_url\": \"https://broker11.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker11.example.com\"\n  },\n  \"ca-12\": {\n   \"email\": \"privacy@broker12.example.com\",\n   \"name\": \"Example Broker 12\",\n   \"rights_url\": \"https://broker12.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker12.example.com\"\n  },\n  \"ca-13\": {\n   \"email\": \"privacy@broker13.example.com\",\n   \"name\": \"Example Broker 13\",\n   \"rights_url\": \"https://broker13.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker13.example.com\"\n  },\n  \"ca-14\": {\n   \"email\": \"privacy@broker14.example.com\",\n   \"name\": \"Example Broker 14\",\n   \"rights_url\": \"https://broker14.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker14.example.com\"\n  },\n  \"ca-15\": {\n   \"email\": \"privacy@broker15.example.com\",\n   \"name\": \"Example Broker 15\",\n   \"rights_url\": \"https://broker15.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker15.example.com\"\n  },\n  \"ca-16\": {\n   \"email\": \"privacy@broker16.example.com\",\n   \"name\": \"Example Broker 16\",\n   \"rights_url\": \"https://broker16.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker16.example.com\"\n  },\n  \"ca-17\": {\n   \"email\": \"privacy@broker17.example.com\",\n   \"name\": \"Example Broker 17\",\n   \"rights_url\": \"https://broker17.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker17.example.com\"\n  },\n  \"ca-18\": {\n   \"email\": \"privacy@broker18.example.com\",\n   \"name\": \"Example Broker 18\",\n   \"rights_url\": \"https://broker18.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker18.example.com\"\n  },\n  \"ca-19\": {\n   \"email\": \"privacy@broker19.example.com\",\n   \"name\": \"Example Broker 19\",\n   \"rights_url\": \"https://broker19.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker19.example.com\"\n  },\n  \"ca-2\": {\n   \"email\": \"privacy@broker2.example.com\",\n   \"name\": \"Example Broker 2\",\n   \"rights_url\": \"https://broker2.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker2.example.com\"\n  },\n  \"ca-20\": {\n   \"email\": \"privacy@broker20.example.com\",\n   \"name\": \"Example Broker 20\",\n   \"rights_url\": \"https://broker20.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker20.example.com\"\n  },\n  \"ca-21\": {\n   \"email\": \"privacy@broker21.example.com\",\n   \"name\": \"Example Broker 21\",\n   \"rights_url\": \"https://broker21.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker21.example.com\"\n  },\n  \"ca-22\": {\n   \"email\": \"privacy@broker22.example.com\",\n   \"name\": \"Example Broker 22\",\n   \"rights_url\": \"https://broker22.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker22.example.com\"\n  },\n  \"ca-23\": {\n   \"email\": \"privacy@broker23.example.com\",\n   \"name\": \"Example Broker 23\",\n   \"rights_url\": \"https://broker23.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker23.example.com\"\n  },\n  \"ca-24\": {\n   \"email\": \"privacy@broker24.example.com\",\n   \"name\": \"Example Broker 24\",\n   \"rights_url\": \"https://broker24.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker24.example.com\"\n  },\n  \"ca-25\": {\n   \"email\": \"privacy@broker25.example.com\",\n   \"name\": \"Example Broker 25\",\n   \"rights_url\": \"https://broker25.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker25.example.com\"\n  },\n  \"ca-26\": {\n   \"email\": \"privacy@broker26.example.com\",\n   \"name\": \"Example Broker 26\",\n   \"rights_url\": \"https://broker26.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker26.example.com\"\n  },\n  \"ca-27\": {\n   \"email\": \"privacy@broker27.example.com\",\n   \"name\": \"Example Broker 27\",\n   \"rights_url\": \"https://broker27.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker27.example.com\"\n  },\n  \"ca-28\": {\n   \"email\": \"privacy@broker28.example.com\",\n   \"name\": \"Example Broker 28\",\n   \"rights_url\": \"https://broker28.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker28.example.com\"\n  },\n  \"ca-29\": {\n   \"email\": \"privacy@broker29.example.com\",\n   \"name\": \"Example Broker 29\",\n   \"rights_url\": \"https://broker29.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker29.example.com\"\n  },\n  \"ca-3\": {\n   \"email\": \"privacy@broker3.example.com\",\n   \"name\": \"Example Broker 3\",\n   \"rights_url\": \"https://broker3.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker3.example.com\"\n  },\n  \"ca-30\": {\n   \"email\": \"privacy@broker30.example.com\",\n   \"name\": \"Example Broker 30\",\n   \"rights_url\": \"https://broker30.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker30.example.com\"\n  },\n  \"ca-4\": {\n   \"email\": \"privacy@broker4.example.com\",\n   \"name\": \"Example Broker 4\",\n   \"rights_url\": \"https://broker4.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker4.example.com\"\n  },\n  \"ca-5\": {\n   \"email\": \"privacy@broker5.example.com\",\n   \"name\": \"Example Broker 5\",\n   \"rights_url\": \"https://broker5.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker5.example.com\"\n  },\n  \"ca-6\": {\n   \"email\": \"privacy@broker6.example.com\",\n   \"name\": \"Example Broker 6\",\n   \"rights_url\": \"https://broker6.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker6.example.com\"\n  },\n  \"ca-7\": {\n   \"email\": \"privacy@broker7.example.com\",\n   \"name\": \"Example Broker 7\",\n   \"rights_url\": \"https://broker7.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker7.example.com\"\n  },\n  \"ca-8\": {\n   \"email\": \"privacy@broker8.example.com\",\n   \"name\": \"Example Broker 8\",\n   \"rights_url\": \"https://broker8.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker8.example.com\"\n  },\n  \"ca-9\": {\n   \"email\": \"privacy@broker9.example.com\",\n   \"name\": \"Example Broker 9\",\n   \"rights_url\": \"https://broker9.example.com/privacy\",\n   \"source\": \"california registry\",\n   \"website\": \"https://broker9.example.com\"\n  },\n  \"or-data-00009\": {\n   \"email\": \"optout@broker7.example.com\",\n   \"name\": \"Example Broker 7 LLC\",\n   \"rights_url\": \"https://broker7.example.com/dont_sell\",\n   \"same_as\": \"ca-7\",\n   \"source\": \"oregon registry\",\n   \"website\": \"broker7.example.com\"\n  },\n  \"or-data-00011\": {\n   \"email\": \"\",\n   \"name\": \"Form Only Broker Inc\",\n   \"rights_url\": \"formonly.example.com\",\n   \"source\": \"oregon registry\",\n   \"website\": \"formonly.example.com\"\n  },\n  \"or-data-00012\": {\n   \"email\": \"privacy@brandnew.example.com\",\n   \"name\": \"Newest Broker Inc\",\n   \"rights_url\": \"brandnew.example.com\",\n   \"source\": \"oregon registry\",\n   \"website\": \"brandnew.example.com\"\n  }\n },\n \"credit\": \"Broker list: California Privacy Protection Agency data broker registry; Oregon Division of Financial Regulation data broker registry; Texas Secretary of State data broker registry.\",\n \"sources\": {\n  \"ca\": {\n   \"brokers\": 30,\n   \"captured\": \"\",\n   \"etag\": \"\\\"v-ca\\\"\",\n   \"last_modified\": \"\",\n   \"name\": \"California Privacy Protection Agency data broker registry\",\n   \"page\": \"https://cppa.ca.gov/data_broker_registry/\",\n   \"url\": \"https://cppa.ca.gov/data_broker_registry/registry.csv\"\n  },\n  \"or\": {\n   \"brokers\": 3,\n   \"captured\": \"2025-01-01\",\n   \"etag\": \"\",\n   \"last_modified\": \"\",\n   \"name\": \"Oregon Division of Financial Regulation data broker registry\",\n   \"page\": \"https://dfr.oregon.gov/business/licensing/data-broker-registry\",\n   \"url\": \"\"\n  },\n  \"tx\": {\n   \"brokers\": 0,\n   \"captured\": \"\",\n   \"etag\": \"\",\n   \"last_modified\": \"\",\n   \"name\": \"Texas Secretary of State data broker registry\",\n   \"page\": \"https://www.sos.state.tx.us/statdoc/data-brokers.shtml\",\n   \"url\": \"\"\n  }\n }\n}\n",
+ "list_report_1": {
+  "brokers": 32,
+  "gone": [],
+  "line": "Broker list: 32 brokers, 32 new, 0 gone",
+  "listed_twice": 1,
+  "new": [
+   "Brand New Broker LLC",
+   "Example Broker 1",
+   "Example Broker 10",
+   "Example Broker 11",
+   "Example Broker 12",
+   "Example Broker 13",
+   "Example Broker 14",
+   "Example Broker 15",
+   "Example Broker 16",
+   "Example Broker 17",
+   "Example Broker 18",
+   "Example Broker 19",
+   "Example Broker 2",
+   "Example Broker 20",
+   "Example Broker 21",
+   "Example Broker 22",
+   "Example Broker 23",
+   "Example Broker 24",
+   "Example Broker 25",
+   "Example Broker 26",
+   "Example Broker 27",
+   "Example Broker 28",
+   "Example Broker 29",
+   "Example Broker 3",
+   "Example Broker 30",
+   "Example Broker 4",
+   "Example Broker 5",
+   "Example Broker 6",
+   "Example Broker 7",
+   "Example Broker 8",
+   "Example Broker 9",
+   "Form Only Broker Inc"
+  ],
+  "problems": [],
+  "with_email": 31
+ },
+ "list_report_2": {
+  "brokers": 32,
+  "gone": [],
+  "line": "Broker list: 32 brokers",
+  "listed_twice": 1,
+  "new": [],
+  "problems": [],
+  "with_email": 31
+ },
+ "list_report_3": {
+  "brokers": 32,
+  "gone": [
+   "Brand New Broker LLC"
+  ],
+  "line": "Broker list: 32 brokers, 1 new, 1 gone",
+  "listed_twice": 1,
+  "new": [
+   "Newest Broker Inc"
+  ],
+  "problems": [],
+  "with_email": 31
+ },
+ "now_start": 1735689600,
+ "pages": {
+  "forms": "<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Forms to fill in</title><style>html{background:#fff;color-scheme:light}body{background:#fff;color:#000;font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}section{border-top:2px solid #000;padding:1rem 0}pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem}small{font-weight:400;color:#555}.go,button{display:inline-block;margin:.2rem .3rem .2rem 0;padding:.5rem .8rem;border:2px solid #000;background:#fff;color:#000;text-decoration:none;font:inherit;cursor:pointer}.go{background:#000;color:#fff}</style><h1>1 brokers that hide behind a form</h1><p>These ones will not act on an email, so you fill in their form. Open it, pick \"delete\" and \"do not sell or share\", paste your details, do their CAPTCHA, submit. Give them only what is on this page. If a form demands a photo of your ID, close the tab and run <code>noid</code> with that reference: the request carries on without the form. When you are done, run <code>sent</code> with the references you submitted.</p><section><h2>Form Only Broker <small>req-00000003</small></h2><p><a class=\"go\" href=\"https://formonly.example.com\" target=\"_blank\" rel=\"noopener noreferrer\">Open their form</a></p><p>Paste as needed: <button data-copy=\"Avery Exampleton\">Copy name</button> <button data-copy=\"avery@example.com\">Copy email</button> <button data-copy=\"Sampleville, CA, USA\">Copy city</button> <button data-copy=\"Under the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined. Please locate only records matching me; do not affect people who share my name. Reference req-00000003. Avery Exampleton\">Copy request text</button></p><pre>Under the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined. Please locate only records matching me; do not affect people who share my name. Reference req-00000003. Avery Exampleton</pre></section><script>document.addEventListener(\"click\",function(e){var b=e.target,v=b.getAttribute&&b.getAttribute(\"data-copy\");if(v===null||v===undefined)return;function done(){b.textContent=\"Copied\"}function old(){var t=document.createElement(\"textarea\");t.value=v;t.setAttribute(\"readonly\",\"\");t.style.position=\"fixed\";t.style.top=\"0\";t.style.opacity=\"0\";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand(\"copy\")}catch(x){}document.body.removeChild(t);if(ok)done();else b.textContent=\"Could not copy. Select the text below.\"}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,old);else old();});</script>",
+  "send": "<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Letters to send</title><style>html{background:#fff;color-scheme:light}body{background:#fff;color:#000;font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}section{border-top:2px solid #000;padding:1rem 0}pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem}small{font-weight:400;color:#555}.go,button{display:inline-block;margin:.2rem .3rem .2rem 0;padding:.5rem .8rem;border:2px solid #000;background:#fff;color:#000;text-decoration:none;font:inherit;cursor:pointer}.go{background:#000;color:#fff}</style><h1>3 letters to send</h1><p>Each button opens a ready letter in your own email. Press send, then come back for the next one. When you are done, run <code>sent all</code> so the clock starts.</p><section><h2>Example Broker 1 <small>req-00000001</small></h2><p><a class=\"go\" href=\"mailto:privacy%40broker1.example.com?subject=California%20Consumer%20Privacy%20Act%20deletion%20and%20opt-out%20request%20from%20Avery%20Exampleton%20%5Breq-00000001%5D\">Open in my mail app</a> <a class=\"go\" href=\"https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=privacy%40broker1.example.com&amp;su=California%20Consumer%20Privacy%20Act%20deletion%20and%20opt-out%20request%20from%20Avery%20Exampleton%20%5Breq-00000001%5D&amp;body=To%20the%20privacy%20contact%20at%20Example%20Broker%201%2C%0A%0AI%20am%20Avery%20Exampleton.%20This%20is%20my%20own%20request%20about%20my%20own%20personal%20information.%0A%0AUnder%20the%20California%20Consumer%20Privacy%20Act%2C%20Cal.%20Civ.%20Code%20section%201798.105%2C%20I%20request%20that%20you%20delete%20all%20personal%20information%20you%20hold%20about%20me%20and%20direct%20your%20service%20providers%20and%20contractors%20to%20do%20the%20same.%20Under%20section%201798.120%20I%20also%20direct%20you%20not%20to%20sell%20or%20share%20my%20personal%20information.%20Please%20confirm%20within%20the%20time%20the%20law%20allows%2C%20and%20state%20the%20categories%20of%20information%20deleted%20or%20the%20specific%20reason%20any%20part%20of%20this%20request%20is%20declined.%0A%0AI%20am%20not%20pointing%20to%20one%20listing.%20Please%20locate%20only%20records%20matching%20me%20and%20the%20details%20below%3B%20do%20not%20affect%20people%20who%20share%20my%20name.%20Delete%20matching%20personal%20information%2C%20opt%20me%20out%20of%20its%20sale%20or%20sharing%2C%20and%20keep%20only%20the%20minimum%20suppression%20record%20needed%20to%20prevent%20re-listing.%20If%20you%20hold%20no%20matching%20record%2C%20please%20confirm%20that.%0A%0ADetails%2C%20provided%20only%20so%20that%20you%20can%20locate%20my%20records%3A%0A%20%20Full%20legal%20name%3A%20Avery%20Exampleton%0A%20%20Email%20address%3A%20avery%40example.com%0A%20%20City%20and%20region%20%28no%20street%20address%29%3A%20Sampleville%2C%20CA%2C%20USA%0A%0APlease%20reply%20to%20this%20address%20with%20confirmation%20of%20the%20action%20taken%20and%20the%20date%20it%20was%20completed%2C%20or%20the%20specific%20reason%20any%20part%20of%20this%20request%20is%20declined.%20Please%20do%20not%20use%20these%20details%20for%20any%20purpose%20other%20than%20processing%20this%20request.%0A%0AReference%20req-00000001.%0A%0AAvery%20Exampleton\" target=\"_blank\" rel=\"noopener\">Open in Gmail</a></p><p><strong>This letter is too long for some mail apps to open in one go.</strong> If it opens empty, press Copy letter and paste it in.</p><p>Or copy and paste: <button data-copy=\"privacy@broker1.example.com\">Copy address</button> <button data-copy=\"California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000001]\">Copy subject</button> <button data-copy=\"To the privacy contact at Example Broker 1,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton\">Copy letter</button></p><pre>To the privacy contact at Example Broker 1,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000001.\n\nAvery Exampleton</pre></section><section><h2>Example Broker 10 <small>req-00000002</small></h2><p><a class=\"go\" href=\"mailto:privacy%40broker10.example.com?subject=California%20Consumer%20Privacy%20Act%20deletion%20and%20opt-out%20request%20from%20Avery%20Exampleton%20%5Breq-00000002%5D\">Open in my mail app</a> <a class=\"go\" href=\"https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=privacy%40broker10.example.com&amp;su=California%20Consumer%20Privacy%20Act%20deletion%20and%20opt-out%20request%20from%20Avery%20Exampleton%20%5Breq-00000002%5D&amp;body=To%20the%20privacy%20contact%20at%20Example%20Broker%2010%2C%0A%0AI%20am%20Avery%20Exampleton.%20This%20is%20my%20own%20request%20about%20my%20own%20personal%20information.%0A%0AUnder%20the%20California%20Consumer%20Privacy%20Act%2C%20Cal.%20Civ.%20Code%20section%201798.105%2C%20I%20request%20that%20you%20delete%20all%20personal%20information%20you%20hold%20about%20me%20and%20direct%20your%20service%20providers%20and%20contractors%20to%20do%20the%20same.%20Under%20section%201798.120%20I%20also%20direct%20you%20not%20to%20sell%20or%20share%20my%20personal%20information.%20Please%20confirm%20within%20the%20time%20the%20law%20allows%2C%20and%20state%20the%20categories%20of%20information%20deleted%20or%20the%20specific%20reason%20any%20part%20of%20this%20request%20is%20declined.%0A%0AI%20am%20not%20pointing%20to%20one%20listing.%20Please%20locate%20only%20records%20matching%20me%20and%20the%20details%20below%3B%20do%20not%20affect%20people%20who%20share%20my%20name.%20Delete%20matching%20personal%20information%2C%20opt%20me%20out%20of%20its%20sale%20or%20sharing%2C%20and%20keep%20only%20the%20minimum%20suppression%20record%20needed%20to%20prevent%20re-listing.%20If%20you%20hold%20no%20matching%20record%2C%20please%20confirm%20that.%0A%0ADetails%2C%20provided%20only%20so%20that%20you%20can%20locate%20my%20records%3A%0A%20%20Full%20legal%20name%3A%20Avery%20Exampleton%0A%20%20Email%20address%3A%20avery%40example.com%0A%20%20City%20and%20region%20%28no%20street%20address%29%3A%20Sampleville%2C%20CA%2C%20USA%0A%0APlease%20reply%20to%20this%20address%20with%20confirmation%20of%20the%20action%20taken%20and%20the%20date%20it%20was%20completed%2C%20or%20the%20specific%20reason%20any%20part%20of%20this%20request%20is%20declined.%20Please%20do%20not%20use%20these%20details%20for%20any%20purpose%20other%20than%20processing%20this%20request.%0A%0AReference%20req-00000002.%0A%0AAvery%20Exampleton\" target=\"_blank\" rel=\"noopener\">Open in Gmail</a></p><p><strong>This letter is too long for some mail apps to open in one go.</strong> If it opens empty, press Copy letter and paste it in.</p><p>Or copy and paste: <button data-copy=\"privacy@broker10.example.com\">Copy address</button> <button data-copy=\"California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000002]\">Copy subject</button> <button data-copy=\"To the privacy contact at Example Broker 10,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000002.\n\nAvery Exampleton\">Copy letter</button></p><pre>To the privacy contact at Example Broker 10,\n\nI am Avery Exampleton. This is my own request about my own personal information.\n\nUnder the California Consumer Privacy Act, Cal. Civ. Code section 1798.105, I request that you delete all personal information you hold about me and direct your service providers and contractors to do the same. Under section 1798.120 I also direct you not to sell or share my personal information. Please confirm within the time the law allows, and state the categories of information deleted or the specific reason any part of this request is declined.\n\nI am not pointing to one listing. Please locate only records matching me and the details below; do not affect people who share my name. Delete matching personal information, opt me out of its sale or sharing, and keep only the minimum suppression record needed to prevent re-listing. If you hold no matching record, please confirm that.\n\nDetails, provided only so that you can locate my records:\n  Full legal name: Avery Exampleton\n  Email address: avery@example.com\n  City and region (no street address): Sampleville, CA, USA\n\nPlease reply to this address with confirmation of the action taken and the date it was completed, or the specific reason any part of this request is declined. Please do not use these details for any purpose other than processing this request.\n\nReference req-00000002.\n\nAvery Exampleton</pre></section><section><h2>Example Broker 11 <small>req-00000004</small> <small>answer wants id</small></h2><p><a class=\"go\" href=\"mailto:privacy%40broker11.example.com?subject=Re%3A%20California%20Consumer%20Privacy%20Act%20deletion%20and%20opt-out%20request%20from%20Avery%20Exampleton%20%5Breq-00000004%5D&amp;body=To%20the%20privacy%20contact%20at%20Example%20Broker%2011%2C%0A%0AThis%20concerns%20my%20privacy%20request%20req-00000004%20of%202025-01-01.%0A%0AYou%20have%20asked%20for%20an%20identity%20document.%20I%20do%20not%20agree%20to%20send%20one.%20Please%20verify%20this%20request%20from%20the%20details%20already%20provided%20and%20the%20information%20you%20hold.%20At%20the%20least%2C%20act%20on%20it%20as%20a%20request%20to%20stop%20publishing%2C%20selling%20and%20sharing%20the%20personal%20information%20that%20matches%20those%20details%3B%20that%20part%20discloses%20nothing%20to%20the%20requester.%20If%20you%20will%20not%20act%20without%20a%20document%2C%20reply%20stating%20the%20specific%20legal%20requirement%20you%20rely%20on.%0A%0ACalifornia%27s%20regulations%20%2811%20CCR%20section%207026%29%20do%20not%20allow%20a%20business%20to%20require%20a%20verifiable%20consumer%20request%20for%20an%20opt-out%20of%20sale%20or%20sharing.%0A%0AAvery%20Exampleton\">Open in my mail app</a> <a class=\"go\" href=\"https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=privacy%40broker11.example.com&amp;su=Re%3A%20California%20Consumer%20Privacy%20Act%20deletion%20and%20opt-out%20request%20from%20Avery%20Exampleton%20%5Breq-00000004%5D&amp;body=To%20the%20privacy%20contact%20at%20Example%20Broker%2011%2C%0A%0AThis%20concerns%20my%20privacy%20request%20req-00000004%20of%202025-01-01.%0A%0AYou%20have%20asked%20for%20an%20identity%20document.%20I%20do%20not%20agree%20to%20send%20one.%20Please%20verify%20this%20request%20from%20the%20details%20already%20provided%20and%20the%20information%20you%20hold.%20At%20the%20least%2C%20act%20on%20it%20as%20a%20request%20to%20stop%20publishing%2C%20selling%20and%20sharing%20the%20personal%20information%20that%20matches%20those%20details%3B%20that%20part%20discloses%20nothing%20to%20the%20requester.%20If%20you%20will%20not%20act%20without%20a%20document%2C%20reply%20stating%20the%20specific%20legal%20requirement%20you%20rely%20on.%0A%0ACalifornia%27s%20regulations%20%2811%20CCR%20section%207026%29%20do%20not%20allow%20a%20business%20to%20require%20a%20verifiable%20consumer%20request%20for%20an%20opt-out%20of%20sale%20or%20sharing.%0A%0AAvery%20Exampleton\" target=\"_blank\" rel=\"noopener\">Open in Gmail</a></p><p>Or copy and paste: <button data-copy=\"privacy@broker11.example.com\">Copy address</button> <button data-copy=\"Re: California Consumer Privacy Act deletion and opt-out request from Avery Exampleton [req-00000004]\">Copy subject</button> <button data-copy=\"To the privacy contact at Example Broker 11,\n\nThis concerns my privacy request req-00000004 of 2025-01-01.\n\nYou have asked for an identity document. I do not agree to send one. Please verify this request from the details already provided and the information you hold. At the least, act on it as a request to stop publishing, selling and sharing the personal information that matches those details; that part discloses nothing to the requester. If you will not act without a document, reply stating the specific legal requirement you rely on.\n\nCalifornia&#x27;s regulations (11 CCR section 7026) do not allow a business to require a verifiable consumer request for an opt-out of sale or sharing.\n\nAvery Exampleton\">Copy letter</button></p><pre>To the privacy contact at Example Broker 11,\n\nThis concerns my privacy request req-00000004 of 2025-01-01.\n\nYou have asked for an identity document. I do not agree to send one. Please verify this request from the details already provided and the information you hold. At the least, act on it as a request to stop publishing, selling and sharing the personal information that matches those details; that part discloses nothing to the requester. If you will not act without a document, reply stating the specific legal requirement you rely on.\n\nCalifornia&#x27;s regulations (11 CCR section 7026) do not allow a business to require a verifiable consumer request for an opt-out of sale or sharing.\n\nAvery Exampleton</pre></section><script>document.addEventListener(\"click\",function(e){var b=e.target,v=b.getAttribute&&b.getAttribute(\"data-copy\");if(v===null||v===undefined)return;function done(){b.textContent=\"Copied\"}function old(){var t=document.createElement(\"textarea\");t.value=v;t.setAttribute(\"readonly\",\"\");t.style.position=\"fixed\";t.style.top=\"0\";t.style.opacity=\"0\";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand(\"copy\")}catch(x){}document.body.removeChild(t);if(ok)done();else b.textContent=\"Could not copy. Select the text below.\"}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done,old);else old();});</script>"
+ },
+ "teach_flow": {
+  "first": {
+   "answer": null,
+   "broker": "Example Broker 1",
+   "kind": "unclear",
+   "meaning": "I cannot tell what this means. Read it yourself; if they ask for a link click or an ID, do not. Then teach me, so I read the next one myself: teach KIND \"a few words from it\". KIND is one of: done, no_record, click_link, wants_id, use_form, wants_details, refused, received, bounced, moved.",
+   "ref": "req-00000001"
+  },
+  "second": {
+   "answer": null,
+   "broker": "Example Broker 1",
+   "kind": "received",
+   "meaning": "An automatic \"we got it\". Means nothing yet. The clock keeps running.",
+   "ref": "req-00000001"
+  },
+  "taught": {
+   "rules_you_taught": 1,
+   "share": [
+    "received: in the purge queue"
+   ]
+  }
+ }
+}

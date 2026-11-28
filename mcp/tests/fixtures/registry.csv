@@ -1,0 +1,33 @@
+﻿Broker ID,Data broker name:,"Doing Business As (DBA)
+ if applicable:",Data broker primary website:,Data broker primary contact email address:,Data broker country:,Data broker's primary website that contains details on how consumers can exercise their CA Consumer Privacy rights:
+1,Example Broker 1,,https://broker1.example.com,Privacy@Broker1.example.com,US,https://broker1.example.com/privacy
+2,Example Broker 2,,https://broker2.example.com,Privacy@Broker2.example.com,US,https://broker2.example.com/privacy
+3,Example Broker 3,,https://broker3.example.com,Privacy@Broker3.example.com,US,https://broker3.example.com/privacy
+4,Example Broker 4,,https://broker4.example.com,Privacy@Broker4.example.com,US,https://broker4.example.com/privacy
+5,Example Broker 5,,https://broker5.example.com,Privacy@Broker5.example.com,US,https://broker5.example.com/privacy
+6,Example Broker 6,,https://broker6.example.com,Privacy@Broker6.example.com,US,https://broker6.example.com/privacy
+7,Example Broker 7,,https://broker7.example.com,Privacy@Broker7.example.com,US,https://broker7.example.com/privacy
+8,Example Broker 8,,https://broker8.example.com,Privacy@Broker8.example.com,US,https://broker8.example.com/privacy
+9,Example Broker 9,,https://broker9.example.com,Privacy@Broker9.example.com,US,https://broker9.example.com/privacy
+10,Example Broker 10,,https://broker10.example.com,Privacy@Broker10.example.com,US,https://broker10.example.com/privacy
+11,Example Broker 11,,https://broker11.example.com,Privacy@Broker11.example.com,US,https://broker11.example.com/privacy
+12,Example Broker 12,,https://broker12.example.com,Privacy@Broker12.example.com,US,https://broker12.example.com/privacy
+13,Example Broker 13,,https://broker13.example.com,Privacy@Broker13.example.com,US,https://broker13.example.com/privacy
+14,Example Broker 14,,https://broker14.example.com,Privacy@Broker14.example.com,US,https://broker14.example.com/privacy
+15,Example Broker 15,,https://broker15.example.com,Privacy@Broker15.example.com,US,https://broker15.example.com/privacy
+16,Example Broker 16,,https://broker16.example.com,Privacy@Broker16.example.com,US,https://broker16.example.com/privacy
+17,Example Broker 17,,https://broker17.example.com,Privacy@Broker17.example.com,US,https://broker17.example.com/privacy
+18,Example Broker 18,,https://broker18.example.com,Privacy@Broker18.example.com,US,https://broker18.example.com/privacy
+19,Example Broker 19,,https://broker19.example.com,Privacy@Broker19.example.com,US,https://broker19.example.com/privacy
+20,Example Broker 20,,https://broker20.example.com,Privacy@Broker20.example.com,US,https://broker20.example.com/privacy
+21,Example Broker 21,,https://broker21.example.com,Privacy@Broker21.example.com,US,https://broker21.example.com/privacy
+22,Example Broker 22,,https://broker22.example.com,Privacy@Broker22.example.com,US,https://broker22.example.com/privacy
+23,Example Broker 23,,https://broker23.example.com,Privacy@Broker23.example.com,US,https://broker23.example.com/privacy
+24,Example Broker 24,,https://broker24.example.com,Privacy@Broker24.example.com,US,https://broker24.example.com/privacy
+25,Example Broker 25,,https://broker25.example.com,Privacy@Broker25.example.com,US,https://broker25.example.com/privacy
+26,Example Broker 26,,https://broker26.example.com,Privacy@Broker26.example.com,US,https://broker26.example.com/privacy
+27,Example Broker 27,,https://broker27.example.com,Privacy@Broker27.example.com,US,https://broker27.example.com/privacy
+28,Example Broker 28,,https://broker28.example.com,Privacy@Broker28.example.com,US,https://broker28.example.com/privacy
+29,Example Broker 29,,https://broker29.example.com,Privacy@Broker29.example.com,US,https://broker29.example.com/privacy
+30,Example Broker 30,,https://broker30.example.com,Privacy@Broker30.example.com,US,https://broker30.example.com/privacy
+x,Not A Row,,,,,

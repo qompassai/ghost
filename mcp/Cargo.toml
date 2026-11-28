@@ -1,0 +1,45 @@
+[package]
+name = "ghost-mcp"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "MCP server for Ghost (the Owner's mail server): a small ghost_* foundation plus the broker_* anti-data-broker campaign toolset, ported from f-ck_data_brokers (MIT, pinned b2d8a66)."
+
+[lib]
+name = "ghost_mcp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ghost-mcp"
+path = "src/main.rs"
+
+[dependencies]
+csv = "1"
+getrandom = "0.3"
+imap = "2.4"
+lettre = { version = "0.11", default-features = false, features = [
+    "builder",
+    "hostname",
+    "rustls-tls",
+    "smtp-transport",
+] }
+regex = "1"
+native-tls = "0.2"
+reqwest = { version = "0.12", default-features = false, features = [
+    "blocking",
+    "rustls-tls",
+] }
+rmcp = { version = "=3.8.0", features = ["server", "transport-io"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints.clippy]
+all = "deny"
+pedantic = "warn"
+
+[profile.release]
+debug = false
