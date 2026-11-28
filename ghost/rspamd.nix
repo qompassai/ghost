@@ -4,7 +4,14 @@
 ####################################################
 { config, pkgs, lib, ... }:
 let
-  xdgRuntime = "$XDG_RUNTIME_DIR";
+  # The runtime directory the rspamd and clamav sockets live under.
+  # In the default rootless ("user") mode this is the user session's
+  # $XDG_RUNTIME_DIR, expanded by the session at runtime. In "system"
+  # mode (see ghost.mode) the sockets land directly in the services'
+  # /run directories — /run/rspamd is the path postfix is configured
+  # to connect to for the milter socket, and systemd creates it via
+  # the rspamd unit's RuntimeDirectory declaration.
+  runtimeDir = if cfg.mode == "system" then "/run" else "$XDG_RUNTIME_DIR";
   cfg = config.ghost;
   postfixCfg = config.services.postfix;
   rspamdCfg = config.services.rspamd;
@@ -39,7 +46,7 @@ in
             nativeBuildInputs = with pkgs; [ makeWrapper ];
           } ''
           makeWrapper ${pkgs.rspamd}/bin/rspamc $out/bin/rspamc \
-            --add-flags "-h ${xdgRuntime}/rspamd/worker-controller.sock"
+            --add-flags "-h ${runtimeDir}/rspamd/worker-controller.sock"
         '')
       ];
       services.rspamd = {
@@ -77,7 +84,7 @@ in
                 symbol = "CLAM_VIRUS";
                 type = "clamav";
                 log_clean = true;
-                servers = "${xdgRuntime}/clamav/clamd.sock";
+                servers = "${runtimeDir}/clamav/clamd.sock";
                 scan_mime_parts = false;
               }
             '';
@@ -115,7 +122,7 @@ in
         workers.rspamd_proxy = {
           type = "rspamd_proxy";
           bindSockets = [{
-            socket = "${xdgRuntime}/rspamd/rspamd-milter.sock";
+            socket = "${runtimeDir}/rspamd/rspamd-milter.sock";
             mode = "0664";
           }];
           count = 1;
@@ -131,7 +138,7 @@ in
         workers.controller = {
           type = "controller";
           bindSockets = [{
-            socket = "${xdgRuntime}/rspamd/worker-controller.sock";
+            socket = "${runtimeDir}/rspamd/worker-controller.sock";
             mode = "0666";
           }];
           includes = [ ];
