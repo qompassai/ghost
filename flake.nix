@@ -179,7 +179,7 @@
           version = "0.1.0";
           src = lib.cleanSourceWith {
             src = ./mcp;
-            filter = path: _type: lib.baseNameOf path != "target";
+            filter = path: _type: baseNameOf path != "target";
           };
           cargoLock.lockFile = ./mcp/Cargo.lock;
         };
