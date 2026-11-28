@@ -180,6 +180,8 @@
             filter = path: _type: baseNameOf path != "target";
           };
           cargoLock.lockFile = ./mcp/Cargo.lock;
+          nativeBuildInputs = [ pkgs.pkg-config ];
+          buildInputs = [ pkgs.openssl ];
         };
       };
       defaultPackage = self.packages.${system}.default;
