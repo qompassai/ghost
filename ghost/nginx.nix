@@ -20,7 +20,7 @@ in
     };
     security.acme.certs."${cfg.acmeCertificateName}".reloadServices = [
       "postfix.service"
-      "dovecot2.service"
+      "dovecot.service"
     ];
   };
 }

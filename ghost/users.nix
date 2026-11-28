@@ -69,7 +69,7 @@ in
     users.users = { "${vmail_user.name}" = lib.mkForce vmail_user; };
     systemd.services.activate-virtual-mail-users = {
       wantedBy = [ "multi-user.target" ];
-      before = [ "dovecot2.service" ];
+      before = [ "dovecot.service" ];
       serviceConfig = { ExecStart = virtualMailUsersActivationScript; };
       enable = true;
     };

@@ -347,7 +347,7 @@ in
         }
         (lib.mkIf haveDovecotModulesOption { modules = dovecotModules; })
       ];
-      systemd.services.dovecot2 = {
+      systemd.services.dovecot = {
         preStart = ''
           ${genPasswdScript}
         '' + (lib.optionalString cfg.ldap.enable setPwdInLdapConfFile);

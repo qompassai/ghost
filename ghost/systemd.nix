@@ -37,7 +37,7 @@ in
         PrivateTmp = true;
       };
     };
-    systemd.services.dovecot2 = {
+    systemd.services.dovecot = {
       wants = certificatesDeps;
       after = certificatesDeps;
       preStart = let
@@ -58,10 +58,10 @@ in
 
     systemd.services.postfix = {
       wants = certificatesDeps;
-      after = [ "dovecot2.service" ]
+      after = [ "dovecot.service" ]
         ++ lib.optional cfg.dkimSigning "rspamd.service"
         ++ certificatesDeps;
-      requires = [ "dovecot2.service" ]
+      requires = [ "dovecot.service" ]
         ++ lib.optional cfg.dkimSigning "rspamd.service";
     };
   };
