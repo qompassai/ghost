@@ -9,7 +9,7 @@
 }:
 let
   hashPassword =
-password: <redacted>
+    password:
     pkgs.runCommand "password-${password}-hashed"
       {
         buildInputs = [ pkgs.mkpasswd ];
