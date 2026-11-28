@@ -86,10 +86,10 @@ in
     # Its sockets exist at the expanded /run paths postfix connects to.
     machine.succeed("test -S /run/rspamd/rspamd-milter.sock")
     machine.succeed("test -S /run/rspamd/worker-controller.sock")
-    machine.succeed("grep -rq /run/rspamd/rspamd-milter.sock /etc/rspamd")
+    machine.succeed("grep -Rq /run/rspamd/rspamd-milter.sock /etc/rspamd")
     # Positive control: no literal XDG_RUNTIME_DIR survives in any
     # rendered rspamd unit or configuration file.
-    machine.fail("grep -rq XDG_RUNTIME_DIR /etc/rspamd")
+    machine.fail("grep -Rq XDG_RUNTIME_DIR /etc/rspamd")
     machine.fail("systemctl cat rspamd.service | grep -q XDG_RUNTIME_DIR")
   '';
 }
