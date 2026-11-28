@@ -9,6 +9,31 @@ in
 {
   options.ghost = {
     enable = mkEnableOption "ghost";
+    mode = mkOption {
+      type = types.enum [ "user" "system" ];
+      default = "user";
+      example = "system";
+      description = ''
+        The deployment mode Ghost's runtime paths are resolved for.
+
+        `"user"` (the default) is the rootless design: the services
+        run under a user session, and runtime sockets live under
+        `$XDG_RUNTIME_DIR` — for example rspamd's milter and
+        controller sockets under `$XDG_RUNTIME_DIR/rspamd/` — expanded
+        by the user session at runtime.
+
+        `"system"` is the system-service deployment: runtime sockets
+        live under the matching `/run` directory (rspamd's under
+        `/run/rspamd/`, where postfix is configured to find the milter
+        socket), created by systemd's `RuntimeDirectory` machinery.
+        No unit or generated configuration carries a literal
+        `$XDG_RUNTIME_DIR` in this mode.
+
+        Data directories (mail, sieve, DKIM keys, certificates) are
+        XDG-data based in both modes; only runtime and socket paths
+        differ.
+      '';
+    };
     openFirewall = mkOption {
       type = types.bool;
       default = true;
