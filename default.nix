@@ -1260,6 +1260,7 @@ in
     ./ghost/rspamd.nix
     ./ghost/nginx.nix
     ./ghost/kresd.nix
+    ./ghost/mcp.nix
     (lib.mkRemovedOptionModule [ "ghost" "policydSPFExtraConfig" ] ''
       SPF checking has been migrated to Rspamd, which makes this config redundant. Please look into the rspamd config to migrate your settings.
       It may be that they are redundant and are already configured in rspamd like for skip_addresses.

@@ -45,7 +45,7 @@
           pkgs = nixpkgs-25_05.legacyPackages.${system};
         }
       ];
-      testNames = [ "clamav" "external" "internal" "ldap" "multiple" ];
+      testNames = [ "clamav" "external" "internal" "ldap" "mcp" "multiple" ];
       genTest = testName: release:
         let
           pkgsR = release.pkgs;
@@ -174,6 +174,15 @@
       packages.${system} = {
         inherit optionsDoc documentation;
         default = optionsDoc;
+        ghost-mcp = pkgs.rustPlatform.buildRustPackage {
+          pname = "ghost-mcp";
+          version = "0.1.0";
+          src = lib.cleanSourceWith {
+            src = ./mcp;
+            filter = path: _type: lib.baseNameOf path != "target";
+          };
+          cargoLock.lockFile = ./mcp/Cargo.lock;
+        };
       };
       defaultPackage.${system} = self.packages.${system}.default;
       devShells.${system}.default = pkgs.mkShellNoCC {
