@@ -17,21 +17,21 @@ in
         The deployment mode Ghost's runtime paths are resolved for.
 
         `"user"` (the default) is the rootless design: the services
-        run under a user session, and runtime sockets live under
-        `$XDG_RUNTIME_DIR` — for example rspamd's milter and
-        controller sockets under `$XDG_RUNTIME_DIR/rspamd/` — expanded
-        by the user session at runtime.
+        run under a user session and the data directories (mail,
+        sieve, DKIM keys, certificates) are XDG-data based.
 
-        `"system"` is the system-service deployment: runtime sockets
-        live under the matching `/run` directory (rspamd's under
-        `/run/rspamd/`, where postfix is configured to find the milter
-        socket), created by systemd's `RuntimeDirectory` machinery.
-        No unit or generated configuration carries a literal
-        `$XDG_RUNTIME_DIR` in this mode.
+        `"system"` is the system-service deployment.
 
-        Data directories (mail, sieve, DKIM keys, certificates) are
-        XDG-data based in both modes; only runtime and socket paths
-        differ.
+        The rspamd and clamav socket paths are cross-service
+        contracts and do not differ between the modes: they live
+        under the matching `/run` directory (rspamd's under
+        `/run/rspamd/`, where postfix is configured to find the
+        milter socket), created by systemd's `RuntimeDirectory`
+        machinery, and every consumer addresses them absolutely
+        (postfix's milter line, dovecot's rspamc calls). A literal
+        `$XDG_RUNTIME_DIR` bind line is not expanded by rspamd in a
+        unit, so since the 2026-11-28 cure no unit or generated
+        configuration carries one in either mode.
       '';
     };
     openFirewall = mkOption {

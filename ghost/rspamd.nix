@@ -5,13 +5,21 @@
 { config, pkgs, lib, ... }:
 let
   # The runtime directory the rspamd and clamav sockets live under.
-  # In the default rootless ("user") mode this is the user session's
-  # $XDG_RUNTIME_DIR, expanded by the session at runtime. In "system"
-  # mode (see ghost.mode) the sockets land directly in the services'
-  # /run directories — /run/rspamd is the path postfix is configured
-  # to connect to for the milter socket, and systemd creates it via
-  # the rspamd unit's RuntimeDirectory declaration.
-  runtimeDir = if cfg.mode == "system" then "/run" else "$XDG_RUNTIME_DIR";
+  # These paths are cross-service contracts, addressed absolutely by
+  # every consumer in the tree in BOTH ghost.mode settings: postfix
+  # connects to /run/rspamd/rspamd-milter.sock (ghost/postfix.nix),
+  # dovecot's learn scripts call rspamc against
+  # /run/rspamd/worker-controller.sock (ghost/dovecot.nix), and the
+  # clamav daemon binds /run/clamav/clamd.sock. So the sockets bind
+  # at those same absolute paths in both modes. A $XDG_RUNTIME_DIR
+  # bind line is not expanded by rspamd in a system unit — it is
+  # parsed as an address and the daemon exits ("cannot parse bind
+  # line") — which is what left the user-mode milter socket
+  # disconnected from postfix. /run/rspamd and /run/clamav are
+  # created by the units' RuntimeDirectory declarations, owned by
+  # the service users, so binding there needs no privilege beyond
+  # the unit machinery both modes already use.
+  runtimeDir = "/run";
   cfg = config.ghost;
   postfixCfg = config.services.postfix;
   rspamdCfg = config.services.rspamd;
