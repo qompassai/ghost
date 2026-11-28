@@ -519,7 +519,16 @@ in
     };
     mailDirectory = mkOption {
       type = types.str;
-      default = "$XDG_DATA_HOME/mail";
+      default =
+        let
+          xdgDataHome = builtins.getEnv "XDG_DATA_HOME";
+        in
+        "${
+          if xdgDataHome != "" then
+            xdgDataHome
+          else
+            "${builtins.getEnv "HOME"}/.local/share"
+        }/mail";
       description = ''
         Rootless/XDG: Where to store mail. Default: $XDG_DATA_HOME/mail (or ~/.local/share/mail if unset).
         Must be user-writable and per-user for rootless configs.
@@ -731,7 +740,16 @@ in
     };
     sieveDirectory = mkOption {
       type = types.str;
-      default = "$HOME/.local/share/sieve";
+      default =
+        let
+          xdgDataHome = builtins.getEnv "XDG_DATA_HOME";
+        in
+        "${
+          if xdgDataHome != "" then
+            xdgDataHome
+          else
+            "${builtins.getEnv "HOME"}/.local/share"
+        }/sieve";
       description = ''
         Where to store Sieve scripts.
         **Rootless/XDG default:** $XDG_DATA_HOME/sieve
@@ -765,7 +783,16 @@ in
     };
     dkimKeyDirectory = mkOption {
       type = types.str;
-      default = "$HOME/.local/share/dkim";
+      default =
+        let
+          xdgDataHome = builtins.getEnv "XDG_DATA_HOME";
+        in
+        "${
+          if xdgDataHome != "" then
+            xdgDataHome
+          else
+            "${builtins.getEnv "HOME"}/.local/share"
+        }/dkim";
       description = ''
         The directory for storing DKIM private keys and related files.
         **Rootless/XDG-compliant default:** $XDG_DATA_HOME/dkim
