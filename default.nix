@@ -1009,9 +1009,15 @@ in
         mkEnableOption "Enable backup via borgbackup (XDG/rootless support)";
       repoLocation = mkOption {
         type = types.str;
-        default = "${
-            builtins.getEnv "XDG_DATA_HOME" or
-            "${builtins.getEnv "HOME"}/.local/share"
+        default =
+          let
+            xdgDataHome = builtins.getEnv "XDG_DATA_HOME";
+          in
+          "${
+            if xdgDataHome != "" then
+              xdgDataHome
+            else
+              "${builtins.getEnv "HOME"}/.local/share"
           }/borgbackup";
         description = ''
           For rootless, XDG-compliant use, this defaults to:
@@ -1139,9 +1145,15 @@ in
       enable = mkEnableOption "backup via rsnapshot (XDG/rootless)";
       snapshotRoot = mkOption {
         type = types.str;
-        default = "${
-            builtins.getEnv "XDG_DATA_HOME" or
-            "${builtins.getEnv "HOME"}/.local/share"
+        default =
+          let
+            xdgDataHome = builtins.getEnv "XDG_DATA_HOME";
+          in
+          "${
+            if xdgDataHome != "" then
+              xdgDataHome
+            else
+              "${builtins.getEnv "HOME"}/.local/share"
           }/rsnapshot";
         description = ''
           The directory where rsnapshot stores the backup.
