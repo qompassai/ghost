@@ -96,6 +96,7 @@ in
       description = "Ghost MCP server socket";
       wantedBy = [ "sockets.target" ];
       socketConfig = {
+        Accept = true;
         ListenStream = "/run/ghost-mcp/ghost-mcp.sock";
         SocketMode = "0660";
         DirectoryMode = "0750";
