@@ -97,7 +97,7 @@
             nativeBuildInputs = [ pkgs.python3Minimal ];
           } ''
           echo "Generating options.md from ${optionsJson}"
-          python ${./scripts/generate-options.py} ${optionsJson} > "$out"
+          python ${./scripts/options.py} ${optionsJson} > "$out"
         '';
       documentation = pkgs.stdenv.mkDerivation {
         name = "documentation";
