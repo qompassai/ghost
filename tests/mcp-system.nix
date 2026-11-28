@@ -84,6 +84,10 @@ in
     # expand, and the service exits).
     machine.wait_for_unit("rspamd.service")
     # Its sockets exist at the expanded /run paths postfix connects to.
+    # (wait_for_file: the unit reports active before the proxy worker
+    # has bound its socket.)
+    machine.wait_for_file("/run/rspamd/rspamd-milter.sock")
+    machine.wait_for_file("/run/rspamd/worker-controller.sock")
     machine.succeed("test -S /run/rspamd/rspamd-milter.sock")
     machine.succeed("test -S /run/rspamd/worker-controller.sock")
     machine.succeed("grep -Rq /run/rspamd/rspamd-milter.sock /etc/rspamd")
