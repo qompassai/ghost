@@ -7,7 +7,10 @@
   ...
 }:
 {
-  mailserver.stateVersion = 999;
+  # No stateVersion line: the upstream mailserver.stateVersion option has
+  # no counterpart in this fork (the module declares only ghost.* options,
+  # none of them a stateVersion). Setting it here made every NixOS test
+  # fail evaluation on an undeclared option.
   virtualisation.cores = lib.mkDefault 2;
   services.rspamd.locals."options.inc".text = ''
     dns {
