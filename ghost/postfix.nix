@@ -160,7 +160,7 @@ in
       services.postfix = {
         enable = true;
         hostname = "${sendingFqdn}";
-        networksStyle = "host";
+        settings.main.mynetworks_style = "host";
         mapFiles."valias" = valiases_file;
         mapFiles."regex_valias" = regex_valiases_file;
         mapFiles."vaccounts" = vaccounts_file;
