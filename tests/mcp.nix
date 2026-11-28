@@ -64,7 +64,7 @@ in
     machine.succeed("ghost-mcp version | grep -q ghost-mcp")
     # The unit carries the estate hardening posture.
     machine.succeed("systemctl cat ghost-mcp.service | grep -q ProtectSystem=strict")
-    machine.succeed("systemctl cat ghost-mcp.service | grep -q NoNewPrivileges=yes")
+    machine.succeed("systemctl cat ghost-mcp.service | grep -q NoNewPrivileges=true")
     # A discover call through the socket answers in the modern era only.
     machine.succeed(
         "python3 -c \""
