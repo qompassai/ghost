@@ -640,7 +640,16 @@ in
     };
     certificateDirectory = mkOption {
       type = types.path;
-      default = "$HOME/.local/share/ghost/certs";
+      default =
+        let
+          xdgDataHome = builtins.getEnv "XDG_DATA_HOME";
+        in
+        "${
+          if xdgDataHome != "" then
+            xdgDataHome
+          else
+            "${builtins.getEnv "HOME"}/.local/share"
+        }/ghost/certs";
       description = ''
         (`ghost.certificateScheme == "selfsigned"`)
 
