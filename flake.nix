@@ -75,6 +75,7 @@
               ghostModule
               {
                 _module.check = false;
+                _module.args = { inherit pkgs; };
                 ghost = {
                   fqdn = "mx.example.com";
                   domains = [ "example.com" ];
