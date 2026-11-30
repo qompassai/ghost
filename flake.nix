@@ -29,7 +29,7 @@
     , flake-utils
     , ...
     }:
-    flake-utils.lib.eachDefaultSystem (system:
+    (flake-utils.lib.eachDefaultSystem (system:
     let
       lib = nixpkgs.lib;
       pkgs = nixpkgs.legacyPackages.${system};
@@ -45,7 +45,7 @@
           pkgs = nixpkgs-25_05.legacyPackages.${system};
         }
       ];
-      testNames = [ "clamav" "external" "internal" "ldap" "multi" "qompass" ];
+      testNames = [ "clamav" "external" "internal" "ldap" "multi" "ntranch" "qompass" "two-domain" "two-domain-mutation" ];
       genTest = testName: release:
         let
           pkgsR = release.pkgs;
@@ -253,9 +253,22 @@
           systemctl --user stop rspamd || true
         '';
       };
-    });
+    })) // {
+      # The D-1081 production host: the Synology NAS VM serving
+      # BOTH domains (hosts/mail-nas/). Staged, not deployed:
+      # hardware-configuration.nix is a placeholder until
+      # the NAS facts land (see the two-domain build-out
+      # record). Wired for evaluation only.
+      nixosConfigurations.mailNas = nixpkgs-25_05.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit blobs; };
+        modules = [
+          (import ./.)
+          sops-nix.nixosModules.sops
+          ./examples/two-domain.nix
+          ./hosts/mail-nas/configuration.nix
+        ];
+      };
+    }
+;
 }
-
-
-
-
