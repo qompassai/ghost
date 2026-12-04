@@ -1,0 +1,15 @@
+[package]
+name = "ghostd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Ghost control-plane daemon (stage 1 skeleton; stub transports)"
+
+[lints]
+workspace = true
+
+[dependencies]
+ghost-api = { path = "../ghost-api" }
+ghost-audit = { path = "../ghost-audit" }
+ghost-guard = { path = "../ghost-guard" }

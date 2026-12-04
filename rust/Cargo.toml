@@ -1,0 +1,25 @@
+# Ghost Rust stack — cargo workspace.
+# Lives in the rust/ tree of qompassai/ghost (programme branch
+# pax/ghost-rust-20261203). Design of record: SPEC.md in this tree.
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/ghost-api",
+    "crates/ghost-audit",
+    "crates/ghost-guard",
+    "crates/ghostd",
+]
+
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.85"
+version = "0.1.0"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[profile.release]
+debug = false
+lto = false
