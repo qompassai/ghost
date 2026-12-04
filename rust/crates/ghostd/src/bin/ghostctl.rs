@@ -336,6 +336,16 @@ fn autonomy(args: &Args) -> Result<(), String> {
                      autonomy (SPEC.md §7)"
                 );
             }
+            if file
+                .scopes
+                .iter()
+                .any(|s| s.service == "dovecot" && s.class == "account_admin")
+            {
+                println!(
+                    "note: ghost_dovecot_expunge stays approval-only under \
+                     autonomy (SPEC.md §7)"
+                );
+            }
             Ok(())
         }
         other => Err(format!("unknown autonomy subcommand: {other}")),

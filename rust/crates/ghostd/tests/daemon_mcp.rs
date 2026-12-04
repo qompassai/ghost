@@ -179,9 +179,9 @@ async fn approval_flow_end_to_end_against_the_real_daemon() {
     let sandbox = Sandbox::new("approval-flow");
     let service = connect(&sandbox).await;
 
-    // The taxonomy on the wire: exactly 15 tools.
+    // The taxonomy on the wire: exactly 21 tools.
     let tools = service.list_all_tools().await.expect("list tools");
-    assert_eq!(tools.len(), 15, "{tools:?}");
+    assert_eq!(tools.len(), 21, "{tools:?}");
 
     // Observe is permitted without approval.
     let result = call(&service, "ghost_status", args(json!({}))).await;
@@ -274,6 +274,107 @@ async fn approval_flow_end_to_end_against_the_real_daemon() {
     assert_eq!(result.is_error, Some(true), "{result:?}");
     assert_eq!(payload(&result)["reason"], "approval_mismatch");
     assert!(!sandbox.journal().contains("run postsuper"));
+
+    service.cancel().await.expect("clean shutdown");
+    std::fs::remove_dir_all(&sandbox.root).unwrap();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn dovecot_tool_set_against_the_real_daemon() {
+    let sandbox = Sandbox::new("dovecot");
+    let service = connect(&sandbox).await;
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs();
+
+    // Observe: quota and stats answer without approval.
+    let result = call(
+        &service,
+        "ghost_dovecot_quota",
+        args(json!({"user": "matt"})),
+    )
+    .await;
+    assert_ne!(result.is_error, Some(true), "{result:?}");
+    let quota = payload(&result);
+    assert_eq!(quota["user"], "matt", "{quota}");
+    assert_eq!(quota["count"], 2, "{quota}");
+    let result = call(&service, "ghost_dovecot_stats", args(json!({}))).await;
+    assert_ne!(result.is_error, Some(true), "{result:?}");
+    assert_eq!(payload(&result)["counters"], 3);
+
+    // Kick without approval: refused; the journal proves
+    // doveadm never ran.
+    let result = call(
+        &service,
+        "ghost_dovecot_kick",
+        args(json!({"user": "matt"})),
+    )
+    .await;
+    assert_eq!(result.is_error, Some(true), "{result:?}");
+    assert_eq!(payload(&result)["reason"], "approval_missing");
+    assert!(!sandbox.journal().contains("run doveadm kick"));
+
+    // A ghostctl approval executes the kick exactly once.
+    let digest = sandbox.proposal_digest("ghost_dovecot_kick");
+    sandbox.ghostctl(&[
+        "approve",
+        &digest,
+        "--approval-dir",
+        sandbox.root.join("approvals").to_str().unwrap(),
+    ]);
+    let result = call(
+        &service,
+        "ghost_dovecot_kick",
+        args(json!({"user": "matt", "approval_digest": digest})),
+    )
+    .await;
+    assert_ne!(result.is_error, Some(true), "{result:?}");
+    assert_eq!(
+        sandbox.journal().matches("run doveadm kick").count(),
+        1,
+        "{}",
+        sandbox.journal()
+    );
+
+    // A live window covering (dovecot, account_admin)
+    // executes the eligible maintenance action (index)
+    // with no approval…
+    sandbox.write_switch(
+        &format!(
+            "{{\"scopes\":[{{\"service\":\"dovecot\",\"class\":\"account_admin\"}}],\
+             \"not_before\":{},\"expires\":{},\"generation\":1}}",
+            now - 60,
+            now + 3600
+        ),
+        0o600,
+    );
+    let result = call(
+        &service,
+        "ghost_dovecot_index",
+        args(json!({"user": "matt", "mailbox": "INBOX"})),
+    )
+    .await;
+    assert_ne!(result.is_error, Some(true), "{result:?}");
+    assert_eq!(
+        sandbox.journal().matches("run doveadm index").count(),
+        1,
+        "{}",
+        sandbox.journal()
+    );
+
+    // …but expunge is approval-only even inside that
+    // covering window (the stage-3 §7 extension), and the
+    // journal proves it never ran.
+    let result = call(
+        &service,
+        "ghost_dovecot_expunge",
+        args(json!({"user": "matt", "mailbox": "Trash", "older_than_days": 30})),
+    )
+    .await;
+    assert_eq!(result.is_error, Some(true), "{result:?}");
+    assert_eq!(payload(&result)["reason"], "autonomy_scope_mismatch");
+    assert!(!sandbox.journal().contains("run doveadm expunge"));
 
     service.cancel().await.expect("clean shutdown");
     std::fs::remove_dir_all(&sandbox.root).unwrap();

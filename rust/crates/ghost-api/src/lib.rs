@@ -141,6 +141,52 @@ pub const TOOLS: &[ToolDescriptor] = &[
         "Generate a DKIM keypair for one domain; refuses to overwrite an existing key.",
         "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\"},\"selector\":{\"type\":\"string\"},\"approval_digest\":{\"type\":\"string\"}},\"required\":[\"domain\"],\"additionalProperties\":false}",
     ),
+    action_tool(
+        "ghost_dovecot_expunge",
+        ServiceId::Dovecot,
+        ActionClass::AccountAdmin,
+        true,
+        false,
+        "Expunge one user's messages older than a bound in one mailbox (doveadm-expunge class). Never autonomy-eligible in v1.",
+        "{\"type\":\"object\",\"properties\":{\"user\":{\"type\":\"string\"},\"mailbox\":{\"type\":\"string\"},\"older_than_days\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":3650},\"approval_digest\":{\"type\":\"string\"}},\"required\":[\"user\",\"mailbox\",\"older_than_days\"],\"additionalProperties\":false}",
+    ),
+    action_tool(
+        "ghost_dovecot_index",
+        ServiceId::Dovecot,
+        ActionClass::AccountAdmin,
+        false,
+        true,
+        "Rebuild the search index for one user's mailbox (doveadm-index class).",
+        "{\"type\":\"object\",\"properties\":{\"user\":{\"type\":\"string\"},\"mailbox\":{\"type\":\"string\"},\"approval_digest\":{\"type\":\"string\"}},\"required\":[\"user\",\"mailbox\"],\"additionalProperties\":false}",
+    ),
+    action_tool(
+        "ghost_dovecot_kick",
+        ServiceId::Dovecot,
+        ActionClass::AccountAdmin,
+        true,
+        false,
+        "Disconnect one user's live dovecot sessions (doveadm-kick class).",
+        "{\"type\":\"object\",\"properties\":{\"user\":{\"type\":\"string\"},\"approval_digest\":{\"type\":\"string\"}},\"required\":[\"user\"],\"additionalProperties\":false}",
+    ),
+    observe_tool(
+        "ghost_dovecot_quota",
+        "Read one user's quota usage (doveadm-quota-get class).",
+        "{\"type\":\"object\",\"properties\":{\"user\":{\"type\":\"string\"}},\"required\":[\"user\"],\"additionalProperties\":false}",
+    ),
+    action_tool(
+        "ghost_dovecot_quota_recalc",
+        ServiceId::Dovecot,
+        ActionClass::AccountAdmin,
+        false,
+        true,
+        "Recalculate one user's quota from the mail store (doveadm-quota-recalc class).",
+        "{\"type\":\"object\",\"properties\":{\"user\":{\"type\":\"string\"},\"approval_digest\":{\"type\":\"string\"}},\"required\":[\"user\"],\"additionalProperties\":false}",
+    ),
+    observe_tool(
+        "ghost_dovecot_stats",
+        "Dovecot service counters (doveadm-stats class): auth, LMTP, session totals.",
+        NO_ARGS_SCHEMA,
+    ),
     observe_tool(
         "ghost_dovecot_who",
         "List current dovecot sessions (doveadm-who class).",
@@ -537,7 +583,7 @@ mod tests {
     #[test]
     fn taxonomy_within_tool_budget() {
         assert!(TOOLS.len() <= TOOLS_MAX, "{} tools", TOOLS.len());
-        assert_eq!(TOOLS.len(), 15);
+        assert_eq!(TOOLS.len(), 21);
     }
 
     #[test]
@@ -598,6 +644,50 @@ mod tests {
             })
         );
         assert!(tool_named("ghost_no_such_tool").is_none());
+    }
+
+    #[test]
+    fn dovecot_tool_set_bindings() {
+        // Stage 3: the dovecot tool set (CENSUS.md §1) binds
+        // to (dovecot, account_admin); expunge is destructive
+        // like queue delete, the maintenance pair is
+        // idempotent.
+        for name in [
+            "ghost_dovecot_expunge",
+            "ghost_dovecot_index",
+            "ghost_dovecot_kick",
+            "ghost_dovecot_quota_recalc",
+        ] {
+            let tool = tool_named(name).unwrap();
+            assert_eq!(
+                tool.action,
+                Some(ActionBinding {
+                    service: ServiceId::Dovecot,
+                    class: ActionClass::AccountAdmin,
+                }),
+                "{name}"
+            );
+        }
+        assert!(
+            tool_named("ghost_dovecot_expunge")
+                .unwrap()
+                .destructive_hint
+        );
+        assert!(tool_named("ghost_dovecot_kick").unwrap().destructive_hint);
+        assert!(tool_named("ghost_dovecot_index").unwrap().idempotent_hint);
+        assert!(
+            tool_named("ghost_dovecot_quota_recalc")
+                .unwrap()
+                .idempotent_hint
+        );
+        assert_eq!(
+            tool_named("ghost_dovecot_quota").unwrap().class,
+            ToolClass::Observe
+        );
+        assert_eq!(
+            tool_named("ghost_dovecot_stats").unwrap().class,
+            ToolClass::Observe
+        );
     }
 
     #[test]

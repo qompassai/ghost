@@ -8,6 +8,16 @@ record for stage 1, the control plane. Its companion census is
 
 ## Revision history (rule 13)
 
+- Stage 3 (2026-12-04): the dovecot tool set landed in the
+  taxonomy (§4.2) — observe `ghost_dovecot_quota`,
+  `ghost_dovecot_stats`; actions `ghost_dovecot_kick`,
+  `ghost_dovecot_expunge`, `ghost_dovecot_index`,
+  `ghost_dovecot_quota_recalc`, all bound to (dovecot,
+  account_admin) per the CENSUS §1 control-plane list. §7's
+  autonomy exclusion is extended to `ghost_dovecot_expunge`
+  on the same reasoning as queue delete (irreversible
+  destruction of stored mail); operator approval still
+  permits it.
 - v1 (18:43 PT draft shape): ~~the new stack is built in a separate
   cargo workspace repo beside `qompassai/ghost`; the Nix deployment
   module is absorbed into that workspace at a later takeover stage,
@@ -104,6 +114,8 @@ approval):
 | `ghost_service_config` | per-service | config read-back, secret keys redacted by construction |
 | `ghost_mail_queue` | postfix | showq/postqueue class listing, paged |
 | `ghost_dovecot_who` | dovecot | doveadm-who class session listing |
+| `ghost_dovecot_quota` | dovecot | doveadm-quota-get class per-user quota usage |
+| `ghost_dovecot_stats` | dovecot | doveadm-stats class service counters |
 | `ghost_rspamd_stat` | rspamd | controller `/stat` counters |
 | `ghost_cert_status` | host | per-scheme cert expiry + ACME state |
 | `ghost_audit_read` | ghostd | audit tail, chain-verified on read |
@@ -119,6 +131,10 @@ ACTION class (guard-gated, §4.3; annotations set from birth):
 | `ghost_mail_queue_delete` | QueueAdmin | destructive, not idempotent | **never autonomy-eligible in v1** (§7) |
 | `ghost_rspamd_learn` | LearningAdmin | not idempotent | one message per call, spam or ham |
 | `ghost_dkim_keygen` | ConfigChange | destructive, not idempotent | per domain; refuses to overwrite an existing key |
+| `ghost_dovecot_kick` | AccountAdmin | destructive, not idempotent | one user per call; disconnects live sessions |
+| `ghost_dovecot_expunge` | AccountAdmin | destructive, not idempotent | one user + mailbox + age bound (days) per call; the search horizon is adapter-built from the bound integer, never caller text. **Never autonomy-eligible in v1** (§7) |
+| `ghost_dovecot_index` | AccountAdmin | idempotent | one user + mailbox per call; search-index rebuild |
+| `ghost_dovecot_quota_recalc` | AccountAdmin | idempotent | one user per call; quota recalculation from the mail store |
 
 The scaffold's `ghost-api` crate carries these 15 descriptors as
 data (name, class, action binding, hints, schema) and asserts
@@ -244,6 +260,11 @@ guard, audit, and taxonomy do not depend on it.
 - **Exclusions**: `ghost_mail_queue_delete` is not
   autonomy-eligible in v1 regardless of scope entries; a
   scope entry naming it is invalid at switch-write time.
+  Stage 3 extends the same exclusion to
+  `ghost_dovecot_expunge`: expunging stored mail is
+  irreversible destruction of content, the same class of
+  act as deleting queued mail, so no autonomy window may
+  permit it; an operator approval still can.
 - Every flip (file appearance/change/removal as observed),
   every autonomous permit, and every autonomous refusal is
   audit-logged with the window's generation.

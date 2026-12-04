@@ -44,6 +44,11 @@ pub const LEARN_MESSAGE_BYTES_MAX: usize = 1024 * 1024;
 pub const JOURNAL_TAIL_LINES: u32 = 20;
 /// Session lines in one dovecot-who payload.
 pub const WHO_LINES_MAX: usize = 100;
+/// Counter lines in one dovecot-stats payload.
+pub const STATS_LINES_MAX: usize = 100;
+/// Oldest expunge bound, in days (the taxonomy schema's
+/// maximum, mirrored here for the adapter's own check).
+pub const EXPUNGE_DAYS_MAX: u32 = 3650;
 /// Default page size for the mail-queue listing.
 pub const QUEUE_LIMIT_DEFAULT: usize = 50;
 
@@ -493,8 +498,13 @@ pub fn declared_caps(service: ServiceId) -> AdapterCaps {
         },
         ServiceId::Dovecot => AdapterCaps {
             service,
-            observe_ops: &["config", "dovecot_who"],
-            action_ops: &[],
+            observe_ops: &["config", "dovecot_quota", "dovecot_stats", "dovecot_who"],
+            action_ops: &[
+                ("dovecot_expunge", ActionClass::AccountAdmin),
+                ("dovecot_index", ActionClass::AccountAdmin),
+                ("dovecot_kick", ActionClass::AccountAdmin),
+                ("dovecot_quota_recalc", ActionClass::AccountAdmin),
+            ],
         },
         ServiceId::Postfix => AdapterCaps {
             service,
@@ -622,6 +632,33 @@ impl Adapter for ServiceAdapter {
     }
 }
 
+/// The validated `user` parameter every per-account
+/// dovecot operation takes.
+fn param_user(params: &Params) -> Result<&str, AdapterError> {
+    let user = params
+        .get("user")
+        .ok_or_else(|| AdapterError::Internal("missing user parameter".to_owned()))?;
+    if !valid_account_name(user) {
+        return Err(AdapterError::Refused(bounded_message(&format!(
+            "'{user}' is not a valid account name"
+        ))));
+    }
+    Ok(user)
+}
+
+/// The validated `mailbox` parameter.
+fn param_mailbox(params: &Params) -> Result<&str, AdapterError> {
+    let mailbox = params
+        .get("mailbox")
+        .ok_or_else(|| AdapterError::Internal("missing mailbox parameter".to_owned()))?;
+    if !valid_mailbox_name(mailbox) {
+        return Err(AdapterError::Refused(bounded_message(&format!(
+            "'{mailbox}' is not a valid mailbox name"
+        ))));
+    }
+    Ok(mailbox)
+}
+
 fn param_service(params: &Params) -> Result<ServiceId, AdapterError> {
     let name = params
         .get("service")
@@ -644,6 +681,8 @@ impl Shared {
             (ServiceId::Host, "cert_status") => self.cert_status(),
             (ServiceId::Postfix, "mail_queue") => self.mail_queue(params),
             (ServiceId::Dovecot, "dovecot_who") => self.dovecot_who(),
+            (ServiceId::Dovecot, "dovecot_quota") => self.dovecot_quota(params),
+            (ServiceId::Dovecot, "dovecot_stats") => self.dovecot_stats(),
             (ServiceId::Rspamd, "rspamd_stat") => self.rspamd_stat(),
             _ => Err(AdapterError::Internal(bounded_message(&format!(
                 "adapter for {} has no observe op {op}",
@@ -665,6 +704,10 @@ impl Shared {
             (ServiceId::Postfix, "mail_queue_delete") => self.mail_queue_delete(params),
             (ServiceId::Rspamd, "rspamd_learn") => self.rspamd_learn(params),
             (ServiceId::Rspamd, "dkim_keygen") => self.dkim_keygen(params),
+            (ServiceId::Dovecot, "dovecot_kick") => self.dovecot_kick(params),
+            (ServiceId::Dovecot, "dovecot_expunge") => self.dovecot_expunge(params),
+            (ServiceId::Dovecot, "dovecot_index") => self.dovecot_index(params),
+            (ServiceId::Dovecot, "dovecot_quota_recalc") => self.dovecot_quota_recalc(params),
             _ => Err(AdapterError::Internal(bounded_message(&format!(
                 "adapter for {} has no action op {op}",
                 service_name(service)
@@ -993,6 +1036,71 @@ impl Shared {
         Ok(json!({"sessions": sessions, "lines": shown}).to_string())
     }
 
+    fn dovecot_quota(&self, params: &Params) -> Result<String, AdapterError> {
+        let user = param_user(params)?;
+        let out = self.runner.run(
+            "doveadm",
+            &[
+                "quota".to_owned(),
+                "get".to_owned(),
+                "-u".to_owned(),
+                user.to_owned(),
+            ],
+            None,
+        )?;
+        if out.status != 0 {
+            return Err(AdapterError::Refused(bounded_message(&format!(
+                "doveadm quota get failed: {}",
+                excerpt(&out.stderr)
+            ))));
+        }
+        // doveadm quota get prints a header row, then one
+        // row per quota: name (may contain spaces), type,
+        // value, limit, percent. Fields are read from the
+        // right so a spaced name survives.
+        let mut quotas: Vec<Value> = Vec::new();
+        for line in out.stdout.lines() {
+            let fields: Vec<&str> = line.split_whitespace().collect();
+            if fields.len() < 5 || fields[0] == "Quota" {
+                continue;
+            }
+            let n = fields.len();
+            quotas.push(json!({
+                "name": fields[..n - 4].join(" "),
+                "type": fields[n - 4],
+                "value": fields[n - 3],
+                "limit": fields[n - 2],
+                "percent": fields[n - 1],
+            }));
+        }
+        Ok(json!({
+            "user": user,
+            "quotas": quotas,
+            "count": quotas.len(),
+        })
+        .to_string())
+    }
+
+    fn dovecot_stats(&self) -> Result<String, AdapterError> {
+        let out = self
+            .runner
+            .run("doveadm", &["stats".to_owned(), "dump".to_owned()], None)?;
+        if out.status != 0 {
+            return Err(AdapterError::Refused(bounded_message(&format!(
+                "doveadm stats dump failed: {}",
+                excerpt(&out.stderr)
+            ))));
+        }
+        let lines: Vec<&str> = out
+            .stdout
+            .lines()
+            .filter(|line| !line.trim().is_empty())
+            .collect();
+        let counters = lines.len();
+        let shown: Vec<&str> = lines.into_iter().take(STATS_LINES_MAX).collect();
+        Ok(json!({"counters": counters, "lines": shown}).to_string())
+    }
+
     fn rspamd_stat(&self) -> Result<String, AdapterError> {
         let body = self.runner.http("rspamd", "GET", "/stat", None)?;
         let parsed: Value = serde_json::from_str(&body).map_err(|e| {
@@ -1070,6 +1178,107 @@ impl Shared {
             "reloaded": true,
         })
         .to_string())
+    }
+
+    fn dovecot_kick(&self, params: &Params) -> Result<String, AdapterError> {
+        let user = param_user(params)?;
+        let out = self
+            .runner
+            .run("doveadm", &["kick".to_owned(), user.to_owned()], None)?;
+        if out.status != 0 {
+            return Err(AdapterError::Refused(bounded_message(&format!(
+                "doveadm kick failed: {}",
+                excerpt(&out.stderr)
+            ))));
+        }
+        Ok(json!({"user": user, "kicked": true}).to_string())
+    }
+
+    fn dovecot_expunge(&self, params: &Params) -> Result<String, AdapterError> {
+        let user = param_user(params)?;
+        let mailbox = param_mailbox(params)?;
+        let days: u32 = params
+            .get("older_than_days")
+            .and_then(|text| text.parse().ok())
+            .filter(|days| (1..=EXPUNGE_DAYS_MAX).contains(days))
+            .ok_or_else(|| {
+                AdapterError::Internal(format!(
+                    "older_than_days must be within 1..={EXPUNGE_DAYS_MAX}"
+                ))
+            })?;
+        // The search query is built by the adapter from the
+        // bounded integer — never from caller text — so the
+        // expunge horizon is exactly what the approval
+        // digest bound.
+        let out = self.runner.run(
+            "doveadm",
+            &[
+                "expunge".to_owned(),
+                "-u".to_owned(),
+                user.to_owned(),
+                "mailbox".to_owned(),
+                mailbox.to_owned(),
+                "savedbefore".to_owned(),
+                format!("{days}d"),
+            ],
+            None,
+        )?;
+        if out.status != 0 {
+            return Err(AdapterError::Refused(bounded_message(&format!(
+                "doveadm expunge failed: {}",
+                excerpt(&out.stderr)
+            ))));
+        }
+        Ok(json!({
+            "user": user,
+            "mailbox": mailbox,
+            "older_than_days": days,
+            "expunged": true,
+        })
+        .to_string())
+    }
+
+    fn dovecot_index(&self, params: &Params) -> Result<String, AdapterError> {
+        let user = param_user(params)?;
+        let mailbox = param_mailbox(params)?;
+        let out = self.runner.run(
+            "doveadm",
+            &[
+                "index".to_owned(),
+                "-u".to_owned(),
+                user.to_owned(),
+                mailbox.to_owned(),
+            ],
+            None,
+        )?;
+        if out.status != 0 {
+            return Err(AdapterError::Refused(bounded_message(&format!(
+                "doveadm index failed: {}",
+                excerpt(&out.stderr)
+            ))));
+        }
+        Ok(json!({"user": user, "mailbox": mailbox, "indexed": true}).to_string())
+    }
+
+    fn dovecot_quota_recalc(&self, params: &Params) -> Result<String, AdapterError> {
+        let user = param_user(params)?;
+        let out = self.runner.run(
+            "doveadm",
+            &[
+                "quota".to_owned(),
+                "recalc".to_owned(),
+                "-u".to_owned(),
+                user.to_owned(),
+            ],
+            None,
+        )?;
+        if out.status != 0 {
+            return Err(AdapterError::Refused(bounded_message(&format!(
+                "doveadm quota recalc failed: {}",
+                excerpt(&out.stderr)
+            ))));
+        }
+        Ok(json!({"user": user, "recalculated": true}).to_string())
     }
 
     fn mail_queue_flush(&self, params: &Params) -> Result<String, AdapterError> {
@@ -1189,6 +1398,31 @@ impl Shared {
         })
         .to_string())
     }
+}
+
+/// A dovecot account name: bounded, no whitespace or
+/// control characters, and never leading with `-` — the
+/// value rides as an argv element after `-u`, and a
+/// leading dash would be read by doveadm as an option
+/// (option smuggling is the one injection argv arrays do
+/// not prevent by themselves).
+fn valid_account_name(user: &str) -> bool {
+    !user.is_empty()
+        && user.len() <= 128
+        && !user.starts_with('-')
+        && user
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '@' | '.' | '-' | '_' | '%' | '+'))
+}
+
+/// A mailbox name: bounded, no control characters, never
+/// leading with `-` (same option-smuggling reasoning).
+/// Spaces are legitimate (`Sent Items`).
+fn valid_mailbox_name(mailbox: &str) -> bool {
+    !mailbox.is_empty()
+        && mailbox.len() <= 255
+        && !mailbox.starts_with('-')
+        && mailbox.chars().all(|c| !c.is_control())
 }
 
 /// A learn `message_ref` is a plain file name in the spool
@@ -1339,6 +1573,29 @@ mod tests {
             declared_caps(ServiceId::Rspamd).action_class("dkim_keygen"),
             Some(ActionClass::ConfigChange)
         );
-        assert!(declared_caps(ServiceId::Dovecot).action_ops.is_empty());
+        assert_eq!(
+            declared_caps(ServiceId::Dovecot).action_class("dovecot_expunge"),
+            Some(ActionClass::AccountAdmin)
+        );
+        assert_eq!(
+            declared_caps(ServiceId::Dovecot).action_class("dovecot_kick"),
+            Some(ActionClass::AccountAdmin)
+        );
+        assert!(declared_caps(ServiceId::Dovecot).has_observe("dovecot_quota"));
+        assert!(declared_caps(ServiceId::Dovecot).has_observe("dovecot_stats"));
+    }
+
+    #[test]
+    fn dovecot_name_validation() {
+        assert!(valid_account_name("matt@example.org"));
+        assert!(valid_account_name("user1"));
+        assert!(!valid_account_name("-u"));
+        assert!(!valid_account_name("a b"));
+        assert!(!valid_account_name("a;rm"));
+        assert!(!valid_account_name(""));
+        assert!(valid_mailbox_name("INBOX"));
+        assert!(valid_mailbox_name("Sent Items"));
+        assert!(!valid_mailbox_name("-INBOX"));
+        assert!(!valid_mailbox_name(""));
     }
 }

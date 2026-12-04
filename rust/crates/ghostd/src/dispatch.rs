@@ -37,6 +37,19 @@ const ACTOR_CHARS_MAX: usize = 64;
 /// Default audit-read page size.
 const AUDIT_LIMIT_DEFAULT: usize = 50;
 
+/// Whether an autonomy window may ever permit this tool
+/// in v1 (SPEC.md §7). Two tools are approval-only: queue
+/// delete, and — by the same reasoning, extended at stage
+/// 3 and recorded in SPEC §7 — dovecot expunge. Both
+/// destroy content irreversibly (queued mail, stored
+/// mail); an operator approval still permits either.
+fn autonomy_eligible(tool_name: &str) -> bool {
+    !matches!(
+        tool_name,
+        "ghost_mail_queue_delete" | "ghost_dovecot_expunge"
+    )
+}
+
 /// The outcome of one dispatched tool call.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum CallOutcome {
@@ -80,6 +93,12 @@ fn route(tool: &ToolDescriptor) -> Option<Route> {
         "ghost_service_config" => Route::Adapter(S::Host, "config"),
         "ghost_mail_queue" => Route::Adapter(S::Postfix, "mail_queue"),
         "ghost_dovecot_who" => Route::Adapter(S::Dovecot, "dovecot_who"),
+        "ghost_dovecot_quota" => Route::Adapter(S::Dovecot, "dovecot_quota"),
+        "ghost_dovecot_stats" => Route::Adapter(S::Dovecot, "dovecot_stats"),
+        "ghost_dovecot_kick" => Route::Adapter(S::Dovecot, "dovecot_kick"),
+        "ghost_dovecot_expunge" => Route::Adapter(S::Dovecot, "dovecot_expunge"),
+        "ghost_dovecot_index" => Route::Adapter(S::Dovecot, "dovecot_index"),
+        "ghost_dovecot_quota_recalc" => Route::Adapter(S::Dovecot, "dovecot_quota_recalc"),
         "ghost_rspamd_stat" => Route::Adapter(S::Rspamd, "rspamd_stat"),
         "ghost_cert_status" => Route::Adapter(S::Host, "cert_status"),
         "ghost_audit_read" => Route::AuditRead,
@@ -170,7 +189,7 @@ impl Daemon {
                 crate::now_unix(),
                 "ghostd",
                 AuditKind::DaemonStart,
-                "daemon start (stage 2 build)",
+                "daemon start (stage 3 build)",
             )
             .map_err(|e| format!("audit log: {e}"))?;
         let adapters = Adapters::build(&config);
@@ -299,7 +318,7 @@ impl Daemon {
                 tool.name,
                 &params,
             ),
-            autonomy_eligible: tool.name != "ghost_mail_queue_delete",
+            autonomy_eligible: autonomy_eligible(tool.name),
         };
         let digest_hex = ghost_audit::to_hex(&request.digest);
 
@@ -744,7 +763,7 @@ mod tests {
     #[test]
     fn startup_self_check_passes_on_the_real_tables() {
         startup_self_check().expect("taxonomy, routes, and caps agree");
-        assert_eq!(served_tool_names().len(), 15);
+        assert_eq!(served_tool_names().len(), 21);
     }
 
     #[test]
