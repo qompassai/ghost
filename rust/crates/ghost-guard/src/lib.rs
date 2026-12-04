@@ -133,6 +133,12 @@ pub struct ActionRequest {
     pub action: ActionId,
     /// Canonical action digest an approval must match.
     pub digest: [u8; 32],
+    /// Whether this action may ever be permitted by an
+    /// autonomy window. Operator approval is unaffected.
+    /// SPEC.md §7 excludes `ghost_mail_queue_delete` in v1:
+    /// the daemon constructs its request with this `false`,
+    /// so no window scope can cover it.
+    pub autonomy_eligible: bool,
 }
 
 /// An operator approval, issued out-of-band (SPEC.md §6) and
@@ -383,6 +389,14 @@ pub fn decide(
                     reason: RefusalReason::AutonomyScopeMismatch,
                 };
             }
+            if !request.autonomy_eligible {
+                // SPEC.md §7: some actions are outside every
+                // window's effective scope in v1, however the
+                // window's scope list reads.
+                return Decision::Refuse {
+                    reason: RefusalReason::AutonomyScopeMismatch,
+                };
+            }
             Decision::Permit {
                 basis: PermitBasis::AutonomyWindow,
             }
@@ -467,6 +481,17 @@ mod tests {
             class: ActionClass::QueueAdmin,
             action: ActionId::new("mail_queue_flush").unwrap(),
             digest: [7u8; 32],
+            autonomy_eligible: true,
+        }
+    }
+
+    fn ineligible_request() -> ActionRequest {
+        ActionRequest {
+            service: ServiceId::Postfix,
+            class: ActionClass::QueueAdmin,
+            action: ActionId::new("ghost_mail_queue_delete").unwrap(),
+            digest: [8u8; 32],
+            autonomy_eligible: false,
         }
     }
 
@@ -631,6 +656,36 @@ mod tests {
             d,
             Decision::Permit {
                 basis: PermitBasis::AutonomyWindow
+            }
+        );
+    }
+
+    #[test]
+    fn control_autonomy_ineligible_action_refused_under_live_window() {
+        // SPEC.md §7 planted control: an autonomy-ineligible
+        // action (queue delete in v1) is refused even when a
+        // live window covers its (service, class) pair — but
+        // an operator approval for it still permits.
+        let switch = SwitchState::On(window(NOW - 60, NOW + 60));
+        let d = decide(ToolClass::Action, &ineligible_request(), None, &switch, NOW);
+        assert_eq!(
+            d,
+            Decision::Refuse {
+                reason: RefusalReason::AutonomyScopeMismatch
+            }
+        );
+        let appr = Approval::new([8u8; 32], NOW - 60, NOW + 60).unwrap();
+        let d = decide(
+            ToolClass::Action,
+            &ineligible_request(),
+            Some(&appr),
+            &switch,
+            NOW,
+        );
+        assert_eq!(
+            d,
+            Decision::Permit {
+                basis: PermitBasis::OperatorApproval
             }
         );
     }

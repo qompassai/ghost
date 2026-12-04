@@ -1,4 +1,4 @@
-//! End-to-end checks of the ghostd binary's scaffold modes.
+//! End-to-end checks of the ghostd binary's modes.
 
 use std::path::PathBuf;
 use std::process::Command;
@@ -15,7 +15,7 @@ fn temp_audit_path(name: &str) -> PathBuf {
 }
 
 #[test]
-fn describe_lists_the_taxonomy_and_labels_the_stub() {
+fn describe_lists_the_taxonomy_and_the_real_transports() {
     let output = ghostd()
         .arg("--describe")
         .output()
@@ -25,7 +25,10 @@ fn describe_lists_the_taxonomy_and_labels_the_stub() {
     assert!(stdout.contains("\"name\":\"ghostd\""), "{stdout}");
     assert!(stdout.contains("ghost_mail_queue_delete"), "{stdout}");
     assert!(stdout.contains("ghost_service_restart"), "{stdout}");
-    assert!(stdout.contains("\"transports\":\"stub\""), "{stdout}");
+    // The transports are real since stage 2; the network
+    // bind alone remains gated on SPEC OD-1.
+    assert!(stdout.contains("\"transports\":{"), "{stdout}");
+    assert!(stdout.contains("pending SPEC OD-1"), "{stdout}");
 }
 
 #[test]

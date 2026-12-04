@@ -66,6 +66,12 @@ const NO_ARGS_SCHEMA: &str =
 
 const SERVICE_SCHEMA: &str = "{\"type\":\"object\",\"properties\":{\"service\":{\"type\":\"string\",\"enum\":[\"host\",\"dovecot\",\"postfix\",\"rspamd\",\"clamav\",\"prosody\",\"nginx\",\"mariadb\",\"redis\",\"kresd\"]}},\"required\":[\"service\"],\"additionalProperties\":false}";
 
+/// The lifecycle tools' schema: the service parameter plus
+/// the out-of-band approval reference (SPEC.md §6 step 3 —
+/// the caller names the approval's digest; the daemon
+/// resolves it against the approval channel).
+const SERVICE_ACTION_SCHEMA: &str = "{\"type\":\"object\",\"properties\":{\"service\":{\"type\":\"string\",\"enum\":[\"host\",\"dovecot\",\"postfix\",\"rspamd\",\"clamav\",\"prosody\",\"nginx\",\"mariadb\",\"redis\",\"kresd\"]},\"approval_digest\":{\"type\":\"string\"}},\"required\":[\"service\"],\"additionalProperties\":false}";
+
 const OBSERVE: ToolClass = ToolClass::Observe;
 const ACTION: ToolClass = ToolClass::Action;
 
@@ -133,7 +139,7 @@ pub const TOOLS: &[ToolDescriptor] = &[
         true,
         false,
         "Generate a DKIM keypair for one domain; refuses to overwrite an existing key.",
-        "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\"}},\"required\":[\"domain\"],\"additionalProperties\":false}",
+        "{\"type\":\"object\",\"properties\":{\"domain\":{\"type\":\"string\"},\"selector\":{\"type\":\"string\"},\"approval_digest\":{\"type\":\"string\"}},\"required\":[\"domain\"],\"additionalProperties\":false}",
     ),
     observe_tool(
         "ghost_dovecot_who",
@@ -152,7 +158,7 @@ pub const TOOLS: &[ToolDescriptor] = &[
         true,
         false,
         "Delete one queued message by queue id. Never autonomy-eligible in v1.",
-        "{\"type\":\"object\",\"properties\":{\"queue_id\":{\"type\":\"string\"}},\"required\":[\"queue_id\"],\"additionalProperties\":false}",
+        "{\"type\":\"object\",\"properties\":{\"queue_id\":{\"type\":\"string\"},\"approval_digest\":{\"type\":\"string\"}},\"required\":[\"queue_id\"],\"additionalProperties\":false}",
     ),
     action_tool(
         "ghost_mail_queue_flush",
@@ -161,7 +167,7 @@ pub const TOOLS: &[ToolDescriptor] = &[
         false,
         true,
         "Flush the mail queue, or one queue id if given.",
-        "{\"type\":\"object\",\"properties\":{\"queue_id\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+        "{\"type\":\"object\",\"properties\":{\"queue_id\":{\"type\":\"string\"},\"approval_digest\":{\"type\":\"string\"}},\"additionalProperties\":false}",
     ),
     action_tool(
         "ghost_rspamd_learn",
@@ -170,7 +176,7 @@ pub const TOOLS: &[ToolDescriptor] = &[
         false,
         false,
         "Learn one referenced message as spam or ham.",
-        "{\"type\":\"object\",\"properties\":{\"verdict\":{\"type\":\"string\",\"enum\":[\"spam\",\"ham\"]},\"message_ref\":{\"type\":\"string\"}},\"required\":[\"verdict\",\"message_ref\"],\"additionalProperties\":false}",
+        "{\"type\":\"object\",\"properties\":{\"verdict\":{\"type\":\"string\",\"enum\":[\"spam\",\"ham\"]},\"message_ref\":{\"type\":\"string\"},\"approval_digest\":{\"type\":\"string\"}},\"required\":[\"verdict\",\"message_ref\"],\"additionalProperties\":false}",
     ),
     observe_tool(
         "ghost_rspamd_stat",
@@ -189,7 +195,7 @@ pub const TOOLS: &[ToolDescriptor] = &[
         false,
         true,
         "Reload one service; a config test runs first where supported.",
-        SERVICE_SCHEMA,
+        SERVICE_ACTION_SCHEMA,
     ),
     action_tool(
         "ghost_service_restart",
@@ -198,7 +204,7 @@ pub const TOOLS: &[ToolDescriptor] = &[
         true,
         false,
         "Restart one named service unit.",
-        SERVICE_SCHEMA,
+        SERVICE_ACTION_SCHEMA,
     ),
     observe_tool(
         "ghost_service_status",
@@ -354,6 +360,176 @@ impl TaskState {
     }
 }
 
+// ----------------------------------------------------------------
+// Per-service adapter contract (SPEC.md §11, refined by the
+// build lane). One adapter per managed service; the daemon's
+// startup self-check compares each adapter's declared
+// capabilities against the taxonomy above and refuses to
+// start on a mismatch.
+// ----------------------------------------------------------------
+
+/// Maximum bytes in one adapter error message.
+pub const ADAPTER_MESSAGE_BYTES_MAX: usize = 512;
+
+/// Maximum bytes in one adapter payload.
+pub const ADAPTER_PAYLOAD_BYTES_MAX: usize = 65_536;
+
+/// A typed adapter failure (SPEC.md §11). Every variant maps
+/// to an `isError` tool result in the daemon — never to a
+/// protocol error.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum AdapterError {
+    /// The service (or its management interface) is down or
+    /// absent. For observe calls this is a fact, not a fault.
+    Unavailable(String),
+    /// The service rejected the operation.
+    Refused(String),
+    /// The operation exceeded its deadline.
+    Timeout,
+    /// The service answered in a shape the adapter cannot
+    /// parse.
+    Protocol(String),
+    /// The adapter itself failed (I/O, spawn, bounds).
+    Internal(String),
+}
+
+impl AdapterError {
+    /// The error class name used in payloads and audit
+    /// details.
+    #[must_use]
+    pub fn class(&self) -> &'static str {
+        match self {
+            Self::Unavailable(_) => "unavailable",
+            Self::Refused(_) => "refused",
+            Self::Timeout => "timeout",
+            Self::Protocol(_) => "protocol",
+            Self::Internal(_) => "internal",
+        }
+    }
+
+    /// The bounded message.
+    #[must_use]
+    pub fn message(&self) -> &str {
+        match self {
+            Self::Unavailable(m) | Self::Refused(m) | Self::Protocol(m) | Self::Internal(m) => m,
+            Self::Timeout => "operation exceeded its deadline",
+        }
+    }
+}
+
+impl std::fmt::Display for AdapterError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}: {}", self.class(), self.message())
+    }
+}
+
+impl std::error::Error for AdapterError {}
+
+/// Bounds an adapter-bound message to
+/// [`ADAPTER_MESSAGE_BYTES_MAX`] bytes on a char boundary.
+#[must_use]
+pub fn bounded_message(text: &str) -> String {
+    if text.len() <= ADAPTER_MESSAGE_BYTES_MAX {
+        return text.to_owned();
+    }
+    let mut end = ADAPTER_MESSAGE_BYTES_MAX;
+    while end > 0 && !text.is_char_boundary(end) {
+        end -= 1;
+    }
+    let mut out = text[..end].to_owned();
+    out.push('…');
+    out
+}
+
+/// Parameters for one adapter operation: an ordered set of
+/// string pairs, validated by the daemon's dispatch before
+/// the adapter sees them. Values are data, never shell text:
+/// adapters pass them as argv elements or request fields.
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+pub struct Params {
+    entries: Vec<(String, String)>,
+}
+
+impl Params {
+    /// An empty parameter set.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Adds one parameter; returns `self` for chaining.
+    #[must_use]
+    pub fn with(mut self, key: &str, value: &str) -> Self {
+        self.entries.push((key.to_owned(), value.to_owned()));
+        self
+    }
+
+    /// Looks up a parameter by key.
+    #[must_use]
+    pub fn get(&self, key: &str) -> Option<&str> {
+        self.entries
+            .iter()
+            .find(|(k, _)| k == key)
+            .map(|(_, v)| v.as_str())
+    }
+}
+
+/// What one adapter declares it can do: the observe
+/// operations and the action operations (each with its
+/// guard action class). Declared here, mirrored in the
+/// taxonomy, checked at daemon startup (SPEC.md §11).
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct AdapterCaps {
+    /// The service this adapter manages.
+    pub service: ServiceId,
+    /// Observe operation names (read-only by construction).
+    pub observe_ops: &'static [&'static str],
+    /// Action operations with their action classes.
+    pub action_ops: &'static [(&'static str, ActionClass)],
+}
+
+impl AdapterCaps {
+    /// Whether `op` is a declared observe operation.
+    #[must_use]
+    pub fn has_observe(&self, op: &str) -> bool {
+        self.observe_ops.contains(&op)
+    }
+
+    /// The declared class of an action operation, if any.
+    #[must_use]
+    pub fn action_class(&self, op: &str) -> Option<ActionClass> {
+        self.action_ops
+            .iter()
+            .find(|(name, _)| *name == op)
+            .map(|(_, class)| *class)
+    }
+}
+
+/// One managed service's adapter (SPEC.md §11). Observe
+/// paths are read-only by construction: an adapter's
+/// observe side holds no handle that can write. Payloads
+/// are bounded JSON text rendered by the adapter; counts in
+/// payloads are computed by adapter code, never estimated.
+pub trait Adapter {
+    /// The adapter's declared capabilities.
+    fn caps(&self) -> AdapterCaps;
+
+    /// Runs one observe operation.
+    ///
+    /// # Errors
+    /// A typed [`AdapterError`]; `Unavailable` is a normal
+    /// outcome for a down service.
+    fn observe(&self, op: &str, params: &Params) -> Result<String, AdapterError>;
+
+    /// Runs one action operation. The daemon calls this only
+    /// after the guard permits; the adapter does not
+    /// re-decide authority.
+    ///
+    /// # Errors
+    /// A typed [`AdapterError`].
+    fn execute(&self, op: &str, params: &Params) -> Result<String, AdapterError>;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -422,6 +598,31 @@ mod tests {
             })
         );
         assert!(tool_named("ghost_no_such_tool").is_none());
+    }
+
+    #[test]
+    fn action_tools_carry_the_approval_reference() {
+        // SPEC.md §6 step 3: an action call names its
+        // approval by digest. Observe tools never carry it.
+        for tool in TOOLS {
+            let carries = tool.input_schema_json.contains("\"approval_digest\"");
+            match tool.class {
+                ToolClass::Action => assert!(carries, "{}", tool.name),
+                ToolClass::Observe => assert!(!carries, "{}", tool.name),
+            }
+        }
+    }
+
+    #[test]
+    fn adapter_error_classes_are_stable() {
+        assert_eq!(AdapterError::Unavailable("x".into()).class(), "unavailable");
+        assert_eq!(AdapterError::Refused("x".into()).class(), "refused");
+        assert_eq!(AdapterError::Timeout.class(), "timeout");
+        assert_eq!(AdapterError::Protocol("x".into()).class(), "protocol");
+        assert_eq!(AdapterError::Internal("x".into()).class(), "internal");
+        let big = "é".repeat(ADAPTER_MESSAGE_BYTES_MAX);
+        assert!(bounded_message(&big).len() <= ADAPTER_MESSAGE_BYTES_MAX + 4);
+        assert_eq!(bounded_message("short"), "short");
     }
 
     #[test]

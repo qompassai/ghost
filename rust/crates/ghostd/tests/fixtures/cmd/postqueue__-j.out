@@ -1,0 +1,2 @@
+{"queue_name":"active","msg_size":812,"forced_expire":false,"arrival_time":1764700000,"sender":"alice@example.org","address":"bob@example.net","msg_id":"DEADBEEF"}
+{"queue_name":"deferred","msg_size":2048,"forced_expire":false,"arrival_time":1764690000,"sender":"carol@example.org","address":"dan@example.net","msg_id":"CAFEBABE"}

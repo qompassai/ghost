@@ -14,6 +14,24 @@
       forAllSystems = nixpkgs.lib.genAttrs systems;
     in
     {
+      packages = forAllSystems (system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          # The control-plane daemon and ghostctl, built
+          # from the committed Cargo.lock. The NixOS module
+          # that declares the service is ghost/ghostd.nix in
+          # this repo; nothing here deploys it.
+          ghostd = pkgs.rustPlatform.buildRustPackage {
+            pname = "ghostd";
+            version = "0.1.0";
+            src = ./.;
+            cargoLock.lockFile = ./Cargo.lock;
+          };
+          default = self.packages.${system}.ghostd;
+        });
+
       devShells = forAllSystems (system:
         let
           pkgs = nixpkgs.legacyPackages.${system};

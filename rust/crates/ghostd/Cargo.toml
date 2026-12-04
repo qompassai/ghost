@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Ghost control-plane daemon (stage 1 skeleton; stub transports)"
+description = "Ghost control-plane daemon: rmcp (modern era) + A2A faces over the guard, audit log, and per-service adapters"
 
 [lints]
 workspace = true
@@ -13,3 +13,13 @@ workspace = true
 ghost-api = { path = "../ghost-api" }
 ghost-audit = { path = "../ghost-audit" }
 ghost-guard = { path = "../ghost-guard" }
+# rmcp: the fleet-standard MCP SDK, pinned exactly as phlow
+# pins it (the fleet's rmcp version of record, SPEC.md §4.5).
+rmcp = { version = "=3.8.0", features = ["server", "transport-io"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-util", "io-std", "sync", "time"] }
+
+[dev-dependencies]
+rmcp = { version = "=3.8.0", features = ["client", "transport-child-process"] }
+tokio = { version = "1", features = ["process"] }

@@ -60,6 +60,8 @@ pub enum AuditKind {
     AutonomyObserved,
     /// A chain verification completed.
     ChainVerified,
+    /// An A2A task changed lifecycle state (SPEC.md §5).
+    TaskTransition,
 }
 
 impl AuditKind {
@@ -77,6 +79,7 @@ impl AuditKind {
             Self::ApprovalSpent => 8,
             Self::AutonomyObserved => 9,
             Self::ChainVerified => 10,
+            Self::TaskTransition => 11,
         }
     }
 
@@ -94,6 +97,7 @@ impl AuditKind {
             Self::ApprovalSpent => "approval_spent",
             Self::AutonomyObserved => "autonomy_observed",
             Self::ChainVerified => "chain_verified",
+            Self::TaskTransition => "task_transition",
         }
     }
 
@@ -109,6 +113,7 @@ impl AuditKind {
             "approval_spent" => Some(Self::ApprovalSpent),
             "autonomy_observed" => Some(Self::AutonomyObserved),
             "chain_verified" => Some(Self::ChainVerified),
+            "task_transition" => Some(Self::TaskTransition),
             _ => None,
         }
     }
@@ -207,7 +212,7 @@ impl AuditLog {
             .append(true)
             .create(true)
             .open(path)?;
-        let (next_seq, prev_hash) = verify_chain(&mut file)?;
+        let (next_seq, prev_hash) = verify_chain(&mut file, None)?;
         Ok(Self {
             file,
             next_seq,
@@ -284,7 +289,47 @@ impl AuditLog {
     }
 }
 
-fn verify_chain(file: &mut File) -> Result<(u64, [u8; 32]), AuditError> {
+/// One verified audit record, as read back by
+/// [`read_verified`].
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AuditRecord {
+    /// Sequence number (0-based, gapless).
+    pub seq: u64,
+    /// Record timestamp, unix seconds.
+    pub ts_unix: u64,
+    /// Who acted.
+    pub actor: String,
+    /// What happened.
+    pub kind: AuditKind,
+    /// Bounded, secret-free detail.
+    pub detail: String,
+    /// Hash of the previous record (all-zero at genesis).
+    pub prev_hash: [u8; 32],
+    /// This record's hash.
+    pub hash: [u8; 32],
+}
+
+/// Reads a whole audit log, verifying the chain exactly as
+/// [`AuditLog::open`] does, and returns the records. A log
+/// that does not exist reads as empty.
+///
+/// # Errors
+/// The same verification errors as [`AuditLog::open`]: a
+/// tampered or torn log is refused, never partially read.
+pub fn read_verified(path: &Path) -> Result<Vec<AuditRecord>, AuditError> {
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+    let mut file = File::open(path)?;
+    let mut records = Vec::new();
+    verify_chain(&mut file, Some(&mut records))?;
+    Ok(records)
+}
+
+fn verify_chain(
+    file: &mut File,
+    mut collect: Option<&mut Vec<AuditRecord>>,
+) -> Result<(u64, [u8; 32]), AuditError> {
     file.seek(SeekFrom::Start(0))?;
     let mut reader = BufReader::new(file);
     let mut expected_seq: u64 = 0;
@@ -321,6 +366,17 @@ fn verify_chain(file: &mut File) -> Result<(u64, [u8; 32]), AuditError> {
         );
         if recomputed != parsed.hash {
             return Err(AuditError::ChainBroken { seq: expected_seq });
+        }
+        if let Some(records) = collect.as_deref_mut() {
+            records.push(AuditRecord {
+                seq: parsed.seq,
+                ts_unix: parsed.ts_unix,
+                actor: parsed.actor,
+                kind: parsed.kind,
+                detail: parsed.detail,
+                prev_hash: parsed.prev_hash,
+                hash: parsed.hash,
+            });
         }
         prev_hash = parsed.hash;
         expected_seq += 1;
@@ -665,6 +721,35 @@ mod tests {
     }
 
     #[test]
+    fn read_verified_returns_records_and_trips_on_tamper() {
+        let path = temp_path("readback");
+        let _ = std::fs::remove_file(&path);
+        {
+            let mut log = AuditLog::open(&path).unwrap();
+            log.append(100, "ghostd", AuditKind::DaemonStart, "genesis")
+                .unwrap();
+            log.append(101, "agent", AuditKind::ActionProposed, "digest=aa")
+                .unwrap();
+        }
+        let records = read_verified(&path).unwrap();
+        assert_eq!(records.len(), 2);
+        assert_eq!(records[1].kind, AuditKind::ActionProposed);
+        assert_eq!(records[1].detail, "digest=aa");
+        assert_eq!(records[1].prev_hash, records[0].hash);
+        // Planted control: the read path verifies, it does
+        // not merely parse.
+        let text = std::fs::read_to_string(&path).unwrap();
+        std::fs::write(&path, text.replacen("genesis", "genesis!", 1)).unwrap();
+        assert!(matches!(
+            read_verified(&path),
+            Err(AuditError::ChainBroken { seq: 0 })
+        ));
+        std::fs::remove_file(&path).unwrap();
+        // A missing log reads as empty, not as an error.
+        assert_eq!(read_verified(&path).unwrap().len(), 0);
+    }
+
+    #[test]
     fn kind_names_and_tags_are_stable() {
         let kinds = [
             AuditKind::DaemonStart,
@@ -677,6 +762,7 @@ mod tests {
             AuditKind::ApprovalSpent,
             AuditKind::AutonomyObserved,
             AuditKind::ChainVerified,
+            AuditKind::TaskTransition,
         ];
         for kind in kinds {
             assert_eq!(AuditKind::from_name(kind.name()), Some(kind));

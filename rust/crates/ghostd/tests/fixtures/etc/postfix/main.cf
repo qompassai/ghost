@@ -1,0 +1,4 @@
+# fixture postfix main.cf
+myhostname = ghost.example.org
+relayhost_password = PLANTED-FAKE-SECRET-not-a-real-credential
+smtpd_tls_cert_file = /etc/ssl/test.crt
