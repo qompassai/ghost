@@ -1,0 +1,81 @@
+{
+  "capabilities": {
+    "extensions": [
+      {
+        "description": "This agent's interface is MCP over stdio, not A2A. The card is a capability manifest and discovery record, not an A2A endpoint declaration; no A2A endpoint exists for this agent. The params carry the invocation facts a client config generator needs to wire this server from the card alone.",
+        "params": {
+          "generatedFrom": {
+            "date": "2026-12-11",
+            "generator": "fleet shape-cure lane C 2026-12-11 (authored from repo manifest + README; not install-generated)",
+            "sourceCommit": "b0bedbc"
+          },
+          "implementation": "rmcp",
+          "interface": "mcp",
+          "invocation": {
+            "args": [
+              "--serve"
+            ],
+            "command": "/opt/ghost/bin/ghostd",
+            "protocolEra": "2026-07-28",
+            "transport": "stdio"
+          },
+          "registryName": "ai.qompass/ghost"
+        },
+        "required": false,
+        "uri": "https://qompass.ai/extensions/mcp-interface/v1"
+      }
+    ],
+    "pushNotifications": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "description": "Control plane for the Ghost host: observe freely, act under the guard. Ghost speaks MCP over stdio (modern era only, 2026-07-28) through ghostd --serve, with mail, filter, and host operations gated by its approval flow. This card is a discovery record and capability manifest; Ghost does not expose an A2A endpoint.",
+  "documentationUrl": "https://github.com/qompassai/ghost",
+  "name": "Ghost",
+  "provider": {
+    "organization": "Qompass AI",
+    "url": "https://qompass.ai"
+  },
+  "skills": [
+    {
+      "description": "Observe and, under guard, operate the dovecot and postfix services.",
+      "id": "mail-operations",
+      "name": "Mail operations",
+      "tags": [
+        "mcp",
+        "ghost"
+      ]
+    },
+    {
+      "description": "Rspamd statistics, learning, and DKIM operations under guard.",
+      "id": "filter-operations",
+      "name": "Filter operations",
+      "tags": [
+        "mcp",
+        "ghost"
+      ]
+    },
+    {
+      "description": "Service lifecycle, certificate state, and audit access under guard.",
+      "id": "host-operations",
+      "name": "Host operations",
+      "tags": [
+        "mcp",
+        "ghost"
+      ]
+    }
+  ],
+  "supportedInterfaces": [
+    {
+      "protocolBinding": "https://qompass.ai/extensions/mcp-interface/v1",
+      "protocolVersion": "1.0",
+      "url": "/opt/ghost/bin/ghostd"
+    }
+  ],
+  "version": "0.1.0"
+}
