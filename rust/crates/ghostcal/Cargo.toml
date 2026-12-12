@@ -1,0 +1,23 @@
+[package]
+name = "ghostcal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Ghost calendar service: bespoke CalDAV (RFC 4791) over a clean-room iCalendar core (RFC 5545), vdir storage"
+
+[lints]
+workspace = true
+
+[dependencies]
+ghost-audit = { path = "../ghost-audit" }
+# Auth plumbing only (password-hash verification against the
+# host's loginAccounts passwd-file). The protocol core —
+# iCalendar, CalDAV, HTTP — is this crate's own clean-room
+# code; no iCalendar/CalDAV library is adopted (SPEC §2).
+bcrypt = "0.17"
+sha-crypt = "0.6"
+base64 = "0.22"
+
+[dev-dependencies]
+bcrypt = "0.17"
