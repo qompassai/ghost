@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ghost": {
+      "command": "/opt/ghost/bin/ghostd",
+      "args": [
+        "--serve"
+      ]
+    }
+  }
+}
