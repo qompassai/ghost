@@ -174,6 +174,9 @@ in
         mapFiles."denied_recipients" = denied_recipients_file;
         mapFiles."reject_senders" = reject_senders_file;
         mapFiles."reject_recipients" = reject_recipients_file;
+        mapFiles."relay_sasl_passwd" =
+          lib.mkIf (cfg.relay.enable && cfg.relay.passwordMapFile != null)
+            cfg.relay.passwordMapFile;
         sslCert = certificatePath;
         sslKey = keyPath;
         enableSubmission = cfg.enableSubmission;
@@ -203,8 +206,17 @@ in
 
           # Opportunistic DANE support
           # https://www.postfix.org/postconf.5.html#smtp_tls_security_level
+          # When relaying (D-1081), the smtp client talks to the
+          # relay, not to recipient MX hosts: TLS is mandatory to
+          # the relay and DANE does not apply to it.
           smtp_dns_support_level = "dnssec";
-          smtp_tls_security_level = "dane";
+          smtp_tls_security_level =
+            if cfg.relay.enable then "encrypt" else "dane";
+          # Reject mail whose envelope sender is one of our own
+          # domains but not a listed account/alias (Phase-2
+          # hardening, riding along with the relay change per the
+          # D-1081 route spec SS5).
+          smtpd_reject_unlisted_sender = true;
           smtpd_sasl_type = "dovecot";
           smtpd_sasl_path = "/run/dovecot2/auth";
           smtpd_sasl_auth_enable = true;
@@ -258,6 +270,18 @@ in
           # Fix for https://www.postfix.org/smtp-smuggling.html
           smtpd_forbid_bare_newline = cfg.smtpdForbidBareNewline;
           smtpd_forbid_bare_newline_exclusions = "$mynetworks";
+        } // lib.optionalAttrs cfg.relay.enable {
+          # D-1081 send path: everything non-local leaves via the
+          # relay on its submission port, authenticated with the
+          # provisioned SASL map (mapFiles below copies and
+          # postmaps it with the other lookup tables). Local
+          # domains are not affected: the virtual transport still
+          # delivers them to Dovecot LMTP.
+          relayhost = "[${cfg.relay.host}]:${toString cfg.relay.port}";
+          smtp_sasl_auth_enable = "yes";
+          smtp_sasl_password_maps = mappedFile "relay_sasl_passwd";
+          smtp_sasl_security_options = "noanonymous";
+          smtp_sasl_tls_security_options = "noanonymous";
         };
         submissionOptions = submissionOptions;
         submissionsOptions = submissionOptions;

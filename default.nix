@@ -770,6 +770,19 @@ in
         The DKIM selector.
       '';
     };
+    dkimSelectors = mkOption {
+      type = types.attrsOf types.str;
+      default = { };
+      example = { "ntranch.io" = "ntranch"; };
+      description = ''
+        Per-domain DKIM selector overrides. A domain listed here is
+        signed with its own selector (and its own key); domains not
+        listed use {option}`ghost.dkimSelector`. This is how a host
+        serving several domains gives each domain its own selector
+        (and therefore its own `selector._domainkey` DNS record)
+        while sharing one signing configuration.
+      '';
+    };
     dkimKeyDirectory = mkOption {
       type = types.str;
       default = "$HOME/.local/share/dkim";
@@ -942,6 +955,66 @@ in
 
         https://www.postfix.org/smtp-smuggling.html
       '';
+    };
+    relay = {
+      enable = mkOption {
+        type = types.bool;
+        default = false;
+        description = ''
+          Relay all non-local outbound mail through an external
+          submission relay (D-1081: OCI Email Delivery) instead of
+          delivering directly over port 25. Local domains still
+          deliver locally; Ghost DKIM-signs before the relay, so
+          DMARC alignment survives the relay unchanged.
+        '';
+      };
+      host = mkOption {
+        type = types.str;
+        default = "";
+        example = "smtp.email.phoenix.oci.oraclecloud.com";
+        description = ''
+          The relay host name. Rendered into Postfix as
+          `relayhost = [host]:port` (bracketed, so no MX lookup is
+          performed on the relay itself).
+        '';
+      };
+      port = mkOption {
+        type = types.port;
+        default = 587;
+        description = ''
+          The relay submission port. The relay connection requires
+          TLS (smtp_tls_security_level = encrypt) when relaying is
+          enabled.
+        '';
+      };
+      username = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "ocid1.user.oc1..example";
+        description = ''
+          The SASL username presented to the relay. Informational:
+          the credential pair itself is read from
+          {option}`ghost.relay.passwordMapFile`; this value is
+          recorded so the host configuration states which relay
+          identity the host uses.
+        '';
+      };
+      passwordMapFile = mkOption {
+        type = types.nullOr types.path;
+        default = null;
+        example = "/run/secrets/ghost-relay-sasl-map";
+        description = ''
+          Path to a provisioned file holding ONE Postfix SASL
+          password-map line for the relay:
+          `[host]:port username:password`. The file is provisioned
+          out of band (sops-nix renders it from the operator's
+          secret store); its contents never enter the Nix store.
+          At activation the line is copied into Postfix's state
+          directory and postmapped, so the live map is a hash DB
+          owned by the postfix user. Required when relaying is
+          enabled with a username.
+        '';
+      };
     };
     sendingFqdn = mkOption {
       type = types.str;

@@ -160,7 +160,9 @@ in
     machine.wait_for_open_port(1993)
 
     # --- Validation: alias expansion (security@ -> map@) ---
-    machine.succeed(
+    # First probe doubles as the stack-readiness gate: the
+    # rspamd milter tempfails (451) while it loads.
+    machine.wait_until_succeeds(
         "smtp-probe --port 25 --from alice@example.org "
         "--to security@qompass.ai --subject alias-security")
     machine.succeed(

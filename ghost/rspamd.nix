@@ -16,22 +16,24 @@ let
   rspamdSocket = "rspamd.service";
   rspamdUser = config.services.rspamd.user;
   rspamdGroup = config.services.rspamd.group;
+  selectorFor = domain: cfg.dkimSelectors.${domain} or cfg.dkimSelector;
   createDkimKeypair = domain:
     let
-      privateKey = "${cfg.dkimKeyDirectory}/${domain}.${cfg.dkimSelector}.key";
-      publicKey = "${cfg.dkimKeyDirectory}/${domain}.${cfg.dkimSelector}.txt";
+      selector = selectorFor domain;
+      privateKey = "${cfg.dkimKeyDirectory}/${domain}.${selector}.key";
+      publicKey = "${cfg.dkimKeyDirectory}/${domain}.${selector}.txt";
     in
     pkgs.writeShellScript "dkim-keygen-${domain}" ''
       if [ ! -f "${privateKey}" ]
       then
         ${lib.getExe' pkgs.rspamd "rspamadm"} dkim_keygen \
           --domain "${domain}" \
-          --selector "${cfg.dkimSelector}" \
+          --selector "${selector}" \
           --type "${cfg.dkimKeyType}" \
           --bits ${toString cfg.dkimKeyBits} \
           --privkey "${privateKey}" > "${publicKey}"
         chmod 0644 "${publicKey}"
-        echo "Generated key for domain ${domain} and selector ${cfg.dkimSelector}"
+        echo "Generated key for domain ${domain} and selector ${selector}"
       fi
     '';
 in
@@ -93,6 +95,21 @@ in
               path = "${cfg.dkimKeyDirectory}/$domain.$selector.key";
               selector = "${cfg.dkimSelector}";
               allow_username_mismatch = true;
+              ${lib.optionalString (cfg.dkimSelectors != { }) ''
+                # Per-domain selectors (ghost.dkimSelectors): the
+                # domain-specific configuration wins over the
+                # global fallback above, per rspamd's documented
+                # dkim_signing policy.
+                domain {
+                  ${lib.concatStringsSep "\n" (lib.mapAttrsToList
+                    (domain: selector: ''
+                      ${domain} {
+                        selector = "${selector}";
+                        path = "${cfg.dkimKeyDirectory}/${domain}.${selector}.key";
+                      }'')
+                    cfg.dkimSelectors)}
+                }
+              ''}
             '';
           };
           "dmarc.conf" = {
