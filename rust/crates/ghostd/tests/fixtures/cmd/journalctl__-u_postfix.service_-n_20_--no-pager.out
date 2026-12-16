@@ -1,0 +1,2 @@
+Dec 02 09:14:00 ghost postfix/master[4242]: daemon started
+Dec 02 09:15:11 ghost postfix/smtpd[4301]: connect from mail.example.org[192.0.2.10]

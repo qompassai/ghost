@@ -1,0 +1,12 @@
+# Toolchain contract for this workspace.
+#
+# The estate Tiger Style guide pins an exact reviewed nightly. The
+# Ghost build host's toolchain of record is the distribution stable
+# recorded in the stage record (cargo 1.100.1 at scaffold time), so
+# this file pins that stable and the components the gates need.
+# The build gates record the exact compiler that ran.
+
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

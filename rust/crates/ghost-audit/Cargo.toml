@@ -1,0 +1,10 @@
+[package]
+name = "ghost-audit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Append-only hash-chained audit log for the Ghost control plane"
+
+[lints]
+workspace = true

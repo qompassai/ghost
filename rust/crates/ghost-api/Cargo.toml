@@ -1,0 +1,13 @@
+[package]
+name = "ghost-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "MCP tool taxonomy and A2A agent card for the Ghost control plane"
+
+[lints]
+workspace = true
+
+[dependencies]
+ghost-guard = { path = "../ghost-guard" }
