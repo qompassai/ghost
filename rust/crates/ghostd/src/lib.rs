@@ -16,6 +16,7 @@
 #![forbid(unsafe_code)]
 
 pub mod a2a;
+pub mod config;
 pub mod adapters;
 pub mod approval;
 pub mod dispatch;

@@ -125,7 +125,10 @@ fn parse_cli() -> Result<Cli, String> {
 }
 
 fn config_from(cli: &Cli) -> Result<DaemonConfig, String> {
+    // Precedence: flags > XDG config file > compiled defaults.
+    let file = ghostd::config::FileConfig::load()?;
     let mut config = DaemonConfig::default();
+    file.apply(&mut config)?;
     if let Some(path) = &cli.audit_log {
         config.audit_log = path.clone();
     }
