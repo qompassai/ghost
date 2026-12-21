@@ -5,9 +5,9 @@
         "description": "This agent's interface is MCP over stdio, not A2A. The card is a capability manifest and discovery record, not an A2A endpoint declaration; no A2A endpoint exists for this agent. The params carry the invocation facts a client config generator needs to wire this server from the card alone.",
         "params": {
           "generatedFrom": {
-            "date": "2026-12-11",
-            "generator": "fleet shape-cure lane C 2026-12-11 (authored from repo manifest + README; not install-generated)",
-            "sourceCommit": "b0bedbc"
+            "date": "2026-12-21",
+            "generator": "gunsmith 0.14.0",
+            "sourceCommit": "b62c44c"
           },
           "implementation": "rmcp",
           "interface": "mcp",
@@ -19,7 +19,30 @@
             "protocolEra": "2026-07-28",
             "transport": "stdio"
           },
-          "registryName": "ai.qompass/ghost"
+          "registryName": "ai.qompass/ghost",
+          "tools": [
+            "ghost_audit_read",
+            "ghost_autonomy_status",
+            "ghost_cert_status",
+            "ghost_dkim_keygen",
+            "ghost_dovecot_expunge",
+            "ghost_dovecot_index",
+            "ghost_dovecot_kick",
+            "ghost_dovecot_quota",
+            "ghost_dovecot_quota_recalc",
+            "ghost_dovecot_stats",
+            "ghost_dovecot_who",
+            "ghost_mail_queue",
+            "ghost_mail_queue_delete",
+            "ghost_mail_queue_flush",
+            "ghost_rspamd_learn",
+            "ghost_rspamd_stat",
+            "ghost_service_config",
+            "ghost_service_reload",
+            "ghost_service_restart",
+            "ghost_service_status",
+            "ghost_status"
+          ]
         },
         "required": false,
         "uri": "https://qompass.ai/extensions/mcp-interface/v1"
@@ -43,30 +66,11 @@
   },
   "skills": [
     {
-      "description": "Observe and, under guard, operate the dovecot and postfix services.",
-      "id": "mail-operations",
-      "name": "Mail operations",
+      "description": "ghost_audit_read: Read the audit log tail; the chain is verified on read; ghost_autonomy_status: Report the autonomy switch state as the daemon sees it; ghost_cert_status: Certificate expiry and ACME renewal state per scheme; ghost_dkim_keygen: Generate a DKIM keypair for one domain; refuses to overwrite an existing key; ghost_dovecot_expunge: Expunge one user's messages older than a bound in one mailbox (ghost_audit_read, ghost_autonomy_status, ghost_cert_status, ghost_dkim_keygen, ghost_dovecot_expunge, ghost_dovecot_index, ghost_dovecot_kick, ghost_dovecot_quota, ghost_dovecot_quota_recalc, ghost_dovecot_stats, ghost_dovecot_who, ghost_mail_queue, ghost_mail_queue_delete, ghost_mail_queue_flush, ghost_rspamd_learn, ghost_rspamd_stat, ghost_service_config, ghost_service_reload, ghost_service_restart, ghost_service_status, ghost_status).",
+      "id": "ghost-surface",
+      "name": "ghost surface",
       "tags": [
-        "mcp",
-        "ghost"
-      ]
-    },
-    {
-      "description": "Rspamd statistics, learning, and DKIM operations under guard.",
-      "id": "filter-operations",
-      "name": "Filter operations",
-      "tags": [
-        "mcp",
-        "ghost"
-      ]
-    },
-    {
-      "description": "Service lifecycle, certificate state, and audit access under guard.",
-      "id": "host-operations",
-      "name": "Host operations",
-      "tags": [
-        "mcp",
-        "ghost"
+        "mcp"
       ]
     }
   ],

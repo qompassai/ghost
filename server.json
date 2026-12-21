@@ -3,9 +3,9 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "ai.qompass/ghost/generated-from": {
-        "date": "2026-12-11",
-        "generator": "fleet shape-cure lane C 2026-12-11 (authored from repo manifest + README; not install-generated)",
-        "sourceCommit": "b0bedbc"
+        "date": "2026-12-21",
+        "generator": "gunsmith 0.14.0",
+        "sourceCommit": "b62c44c"
       },
       "ai.qompass/identity": {
         "about": "https://qompass.ai/about",
