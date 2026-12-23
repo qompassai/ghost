@@ -45,7 +45,7 @@
           pkgs = nixpkgs-25_05.legacyPackages.${system};
         }
       ];
-      testNames = [ "clamav" "external" "internal" "ldap" "multi" "ntranch" "qompass" "two-domain" "two-domain-mutation" ];
+      testNames = [ "clamav" "external" "internal" "ldap" "multi" "ntranch" "qompass" "two-domain" "two-domain-mutation" "grill" ];
       genTest = testName: release:
         let
           pkgsR = release.pkgs;
