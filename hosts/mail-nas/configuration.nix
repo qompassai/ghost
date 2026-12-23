@@ -64,6 +64,14 @@
     defaults.email = "postmaster@qompass.ai";
   };
 
+  # The estate control plane for this host (ghost grill cure
+  # C-03, 2026-12-23): ghostd runs ON the host it operates --
+  # its backend is host-local (systemctl + /etc), so the primo
+  # instance cannot operate this VM. Local channels only:
+  # vpnBindAddress stays null, so --serve-net refuses until the
+  # OD-1 VPN facts land as their own decision.
+  ghost.ghostd.enable = false; # C-03 HELD (grill G-07): the ghostd package needs rustc >= 1.88 (darling 0.24.1 / ctutils 0.4.9 MSRV); the 25.05 pin ships rustc 1.86, so enabling ghostd breaks this host's build on the pin. Cure path: G-04 unstable adaptation or a newer-rustc overlay for the ghostd package.
+
   # The D-1081 send path: all non-local outbound mail relays via
   # OCI Email Delivery on 587; Ghost DKIM-signs before the relay
   # (per-domain selectors: ghost / ntranch), so DMARC aligns.
@@ -103,6 +111,31 @@
     # "[smtp.email.<region>.oci.oraclecloud.com]:587 user:password"
     # with the verified endpoint string substituted.
     "ghost-relay-sasl-map" = { };
+  };
+
+  # Brute-force mitigation (ghost grill cure C-05, 2026-12-23):
+  # the stack as staged ships no lockout of any kind -- the only
+  # brake on credential guessing is Dovecot's built-in failure
+  # delay. fail2ban jails cover the two internet-facing auth
+  # surfaces (submission SASL via postfix, IMAP via dovecot).
+  services.fail2ban = {
+    enable = true;
+    jails = {
+      postfix.settings = {
+        enabled = true;
+        filter = "postfix[mode=auth]";
+        maxretry = 5;
+        findtime = "10m";
+        bantime = "1h";
+      };
+      dovecot.settings = {
+        enabled = true;
+        filter = "dovecot";
+        maxretry = 5;
+        findtime = "10m";
+        bantime = "1h";
+      };
+    };
   };
 
   # Mail hosts keep their own clock honest: DKIM/DMARC evaluation
