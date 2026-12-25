@@ -450,3 +450,93 @@ async fn autonomy_switch_states_against_the_real_daemon() {
     service.cancel().await.expect("clean shutdown");
     std::fs::remove_dir_all(&sandbox.root).unwrap();
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn service_restart_executes_in_fixture_mode_c01_regression() {
+    // C-01 regression (finding G-02): before the cure, an
+    // approved ghost_service_restart died at the execution
+    // layer — resolve_unit probes `systemctl show
+    // -p LoadState <unit>`, and the committed fixture tree
+    // carried only combined-prop recordings under an older
+    // naming, which the current key scheme never looks up,
+    // so the daemon reported "no loaded systemd unit". The
+    // pre-cure suite stayed green throughout because it
+    // asserted only the ghost_status unit COUNT. The cure
+    // added the per-property recordings under the names the
+    // current scheme computes; this test pins the whole
+    // path over the real MCP face so the gap cannot return
+    // silently.
+    let sandbox = Sandbox::new("service-restart-c01");
+    let service = connect(&sandbox).await;
+
+    // Without approval: refused, and the journal proves the
+    // restart never ran.
+    let result = call(
+        &service,
+        "ghost_service_restart",
+        args(json!({"service": "postfix"})),
+    )
+    .await;
+    assert_eq!(result.is_error, Some(true), "{result:?}");
+    assert_eq!(payload(&result)["reason"], "approval_missing");
+    assert!(
+        !sandbox.journal().contains("run systemctl restart"),
+        "{}",
+        sandbox.journal()
+    );
+
+    // Approve the recorded proposal with ghostctl; the
+    // restart executes exactly once, resolving the unit
+    // through the C-01 fixture recordings.
+    let digest = sandbox.proposal_digest("ghost_service_restart");
+    sandbox.ghostctl(&[
+        "approve",
+        &digest,
+        "--approval-dir",
+        sandbox.root.join("approvals").to_str().unwrap(),
+    ]);
+    let result = call(
+        &service,
+        "ghost_service_restart",
+        args(json!({"service": "postfix", "approval_digest": digest})),
+    )
+    .await;
+    assert_ne!(result.is_error, Some(true), "{result:?}");
+    let restarted = payload(&result);
+    assert_eq!(restarted["result"]["service"], "postfix", "{restarted}");
+    assert_eq!(
+        restarted["result"]["unit"], "postfix.service",
+        "{restarted}"
+    );
+    assert_eq!(restarted["result"]["restarted"], true, "{restarted}");
+    assert_eq!(
+        sandbox
+            .journal()
+            .matches("run systemctl restart postfix.service")
+            .count(),
+        1,
+        "{}",
+        sandbox.journal()
+    );
+
+    // Replay of the spent approval: refused (single-use);
+    // the restart count stays at one.
+    let result = call(
+        &service,
+        "ghost_service_restart",
+        args(json!({"service": "postfix", "approval_digest": digest})),
+    )
+    .await;
+    assert_eq!(result.is_error, Some(true), "{result:?}");
+    assert_eq!(payload(&result)["reason"], "approval_mismatch");
+    assert_eq!(
+        sandbox
+            .journal()
+            .matches("run systemctl restart postfix.service")
+            .count(),
+        1
+    );
+
+    service.cancel().await.expect("clean shutdown");
+    std::fs::remove_dir_all(&sandbox.root).unwrap();
+}
