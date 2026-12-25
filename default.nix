@@ -785,15 +785,21 @@ in
     };
     dkimKeyDirectory = mkOption {
       type = types.str;
-      default = "$HOME/.local/share/dkim";
+      default = "/var/lib/ghost/dkim";
       description = ''
         The directory for storing DKIM private keys and related files.
-        **Rootless/XDG-compliant default:** $XDG_DATA_HOME/dkim
-        (defaults to ~/.local/share/dkim if $XDG_DATA_HOME is unset)
-        This directory must be user-writable. If used with a rootless mail stack,
-        be sure the signing service is configured to read keys from here.
+        The dkim-keygen units generate keys into this directory and
+        rspamd's signing module reads them from it, so it must be an
+        absolute path those services can use. (Until 2026-12-25 the
+        default was the literal string "$HOME/.local/share/dkim":
+        never expanded in the systemd, tmpfiles or rspamd contexts
+        that consume it, it sent key generation to
+        /var/empty/.local/share/dkim and broke DKIM signing on
+        every host and test that relied on the default. Both
+        production examples already overrode it with the value
+        that is now the default.)
       '';
-      example = "$HOME/.local/share/dkim";
+      example = "/var/lib/ghost/dkim";
     };
     dkimKeyType = mkOption {
       type = types.enum [ "rsa" "ed25519" ];
