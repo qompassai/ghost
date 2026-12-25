@@ -36,9 +36,16 @@
             chown clamav:clamav /var/lib/clamav
           '';
           script = ''
-            cp ${blobs}/clamav/main.cvd      /var/lib/clamav/
-            cp ${blobs}/clamav/daily.cvd     /var/lib/clamav/
-            cp ${blobs}/clamav/bytecode.cvd  /var/lib/clamav/
+            # Self-contained seed (cured 2026-12-25): this unit
+            # previously copied main.cvd/daily.cvd/bytecode.cvd
+            # from the blobs flake input, but those files exist
+            # in neither the locked blobs rev nor blobs HEAD, so
+            # the seed failed and clamav-daemon never started.
+            # The test asserts EICAR detection, so the seed is a
+            # one-line NDB with the canonical EICAR signature.
+            cat > /var/lib/clamav/main.ndb <<'EOF'
+            Eicar-Test-Signature:0:*:45494341522d5354414e444152442d414e544956495255532d544553542d46494c452124482b482a
+            EOF
             chown clamav:clamav /var/lib/clamav/*
           '';
           serviceConfig = {

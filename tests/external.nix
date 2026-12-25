@@ -20,7 +20,7 @@
             *.*   /dev/console
           '';
         };
-        mailserver = {
+        ghost = {
           enable = true;
           debug.dovecot = true;
           fqdn = "mail.example.com";

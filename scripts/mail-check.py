@@ -208,7 +208,7 @@ parser_send_and_read.add_argument(
 )
 parser_send_and_read.add_argument('--from-addr', type=str)
 parser_send_and_read.add_argument('--imap-host', required=True, type=str)
-parser_send_and_read.add_argument('--imap-port', type=str, default=993)
+parser_send_and_read.add_argument('--imap-port', type=str, default=1993)
 parser_send_and_read.add_argument('--to-addr', type=str, required=True)
 parser_send_and_read.add_argument(
     '--imap-username',
@@ -230,7 +230,7 @@ parser_read = subparsers.add_parser(
     description="Search for an email with a subject containing 'subject' in the INBOX.",
 )
 parser_read.add_argument('--imap-host', type=str, default='localhost')
-parser_read.add_argument('--imap-port', type=str, default=993)
+parser_read.add_argument('--imap-port', type=str, default=1993)
 parser_read.add_argument('--imap-username', required=True, type=str)
 parser_read.add_argument('--imap-password', required=True, type=str)
 parser_read.add_argument(

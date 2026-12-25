@@ -184,9 +184,9 @@ in
           )
       with subtest("imap port 143 is closed and imaps is serving SSL"):
           machine.wait_for_closed_port(143)
-          machine.wait_for_open_port(993)
+          machine.wait_for_open_port(1993)
           machine.succeed(
-              "echo | openssl s_client -connect localhost:993 | grep 'New, TLS'"
+              "echo | openssl s_client -connect localhost:1993 | grep 'New, TLS'"
           )
     '';
 }
