@@ -168,7 +168,7 @@ in
       with subtest("Check dovecot maildir and index locations"):
           # If these paths change we need a migration
           machine.succeed("doveadm user -f home user1@example.com | grep '^${nodes.machine.ghost.mailDirectory}$'")
-          machine.succeed("doveadm user -f mail user1@example.com | grep 'maildir:~/mail:INDEX=${nodes.machine.ghost.indexDir}/example.com/user1'")
+          machine.succeed("doveadm user -f mail user1@example.com | grep 'maildir:${nodes.machine.ghost.mailDirectory}/example.com/user1:INDEX=${nodes.machine.ghost.indexDir}/example.com/user1'")
       with subtest("mail to send only accounts is rejected"):
           machine.wait_for_open_port(25)
           # TODO put this blocking into the systemd units
