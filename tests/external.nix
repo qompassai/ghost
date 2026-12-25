@@ -33,6 +33,7 @@
           dmarcReporting = {
             enable = true;
             domain = "example.com";
+            organizationName = "Example Org";
           };
 
           loginAccounts = {

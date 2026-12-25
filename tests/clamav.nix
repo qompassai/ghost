@@ -218,7 +218,7 @@
 
     with subtest("virus scan file"):
         server.succeed(
-            'set +o pipefail; clamdscan $(readlink -f /etc/root/eicar.com.txt) | grep "Txt\\.Malware\\.Agent-1787597 FOUND" >&2'
+            'set +o pipefail; clamdscan $(readlink -f /etc/root/eicar.com.txt) | grep "Txt\\.Malware\\.Agent-1787597\.UNOFFICIAL FOUND" >&2'
         )
 
     with subtest("virus scan email"):
