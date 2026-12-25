@@ -701,14 +701,14 @@ in
       type = types.bool;
       default = true;
       description = ''
-        Whether to enable SMTP with STARTTLS on port 1587.
+        Whether to enable SMTP with STARTTLS on port 587.
       '';
     };
     enableSubmissionSsl = mkOption {
       type = types.bool;
       default = true;
       description = ''
-        Whether to enable SMTP with TLS in wrapper-mode on port 1465.
+        Whether to enable SMTP with TLS in wrapper-mode on port 465.
       '';
     };
     enablePop3 = mkOption {
