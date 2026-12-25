@@ -105,7 +105,7 @@
         environment.etc = {
           "root/.fetchmailrc" = {
             text = ''
-              poll ${serverIP} with proto IMAP
+              poll ${serverIP} with proto IMAP port 1143
               user 'user1@example.com' there with password 'user1' is 'root' here
               mda procmail
             '';

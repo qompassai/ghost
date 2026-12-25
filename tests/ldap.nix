@@ -219,6 +219,6 @@ in
       with subtest("Check dovecot mail and index locations"):
         # If these paths change we need a migration
         machine.succeed("doveadm user -f home bob@example.com | grep ${nodes.machine.ghost.mailDirectory}/ldap/bob@example.com")
-        machine.succeed("doveadm user -f mail bob@example.com | grep 'maildir:~/mail:INDEX=${nodes.machine.ghost.indexDir}/ldap/bob@example.com'")
+        machine.succeed("doveadm user -f mail bob@example.com | grep 'maildir:~/mail:INDEX=${nodes.machine.ghost.indexDir}/example.com/bob@example.com'")
     '';
 }

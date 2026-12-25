@@ -22,7 +22,7 @@
         };
         ghost = {
           enable = true;
-          debug.dovecot = true;
+          debug = true;
           fqdn = "mail.example.com";
           domains = [
             "example.com"

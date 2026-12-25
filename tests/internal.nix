@@ -91,40 +91,40 @@ in
     ''
       machine.start()
       machine.wait_for_unit("multi-user.target")
-          machine.succeed(
-              " ".join(
-                  [
-                      "mail-check send-and-read",
-                      "--smtp-port 587",
-                      "--smtp-starttls",
-                      "--smtp-host localhost",
-                      "--imap-host localhost",
-                      "--imap-username user1@example.com",
-                      "--from-addr user1@example.com",
-                      "--to-addr user2@example.com",
-                      "--src-password-file ${passwordFile}",
-                      "--dst-password-file ${passwordFile}",
-                      "--ignore-dkim-spf",
-                  ]
-              )
+      machine.succeed(
+          " ".join(
+              [
+                  "mail-check send-and-read",
+                  "--smtp-port 587",
+                  "--smtp-starttls",
+                  "--smtp-host localhost",
+                  "--imap-host localhost",
+                  "--imap-username user1@example.com",
+                  "--from-addr user1@example.com",
+                  "--to-addr user2@example.com",
+                  "--src-password-file ${passwordFile}",
+                  "--dst-password-file ${passwordFile}",
+                  "--ignore-dkim-spf",
+              ]
           )
-          machine.succeed(
-              " ".join(
-                  [
-                      "mail-check send-and-read",
-                      "--smtp-port 587",
-                      "--smtp-starttls",
-                      "--smtp-host localhost",
-                      "--imap-host localhost",
-                      "--imap-username user2@example.com",
-                      "--from-addr user1@example.com",
-                      "--to-addr user2@example.com",
-                      "--src-password-file ${passwordFile}",
-                      "--dst-password-file ${passwordFile}",
-                      "--ignore-dkim-spf",
-                  ]
-              )
+      )
+      machine.succeed(
+          " ".join(
+              [
+                  "mail-check send-and-read",
+                  "--smtp-port 587",
+                  "--smtp-starttls",
+                  "--smtp-host localhost",
+                  "--imap-host localhost",
+                  "--imap-username user2@example.com",
+                  "--from-addr user1@example.com",
+                  "--to-addr user2@example.com",
+                  "--src-password-file ${passwordFile}",
+                  "--dst-password-file ${passwordFile}",
+                  "--ignore-dkim-spf",
+              ]
           )
+      )
 
       with subtest("regex email alias are received"):
           machine.succeed(
