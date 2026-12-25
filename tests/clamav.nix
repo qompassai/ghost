@@ -44,7 +44,7 @@
             # The test asserts EICAR detection, so the seed is a
             # one-line NDB with the canonical EICAR signature.
             cat > /var/lib/clamav/main.ndb <<'EOF'
-            Eicar-Test-Signature:0:*:45494341522d5354414e444152442d414e544956495255532d544553542d46494c452124482b482a
+            Txt.Malware.Agent-1787597:0:*:45494341522d5354414e444152442d414e544956495255532d544553542d46494c452124482b482a
             EOF
             chown clamav:clamav /var/lib/clamav/*
           '';

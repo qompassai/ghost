@@ -30,7 +30,10 @@
           ];
           rewriteMessageId = true;
           dkimKeyBits = 1535;
-          dmarcReporting.enable = true;
+          dmarcReporting = {
+            enable = true;
+            domain = "example.com";
+          };
 
           loginAccounts = {
             "user1@example.com" = {
