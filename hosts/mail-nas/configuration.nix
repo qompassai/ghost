@@ -25,7 +25,7 @@
 # This file contains ONLY host-level concerns: identity, operator
 # access, secrets plumbing, and the relay endpoint. Mail policy
 # lives in examples/two-domain.nix; do not restate it here.
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, ghostdPackage, ... }:
 {
   imports = [ ./hardware-configuration.nix ];
 
@@ -70,7 +70,24 @@
   # instance cannot operate this VM. Local channels only:
   # vpnBindAddress stays null, so --serve-net refuses until the
   # OD-1 VPN facts land as their own decision.
-  ghost.ghostd.enable = false; # C-03 HELD (grill G-07): the ghostd package needs rustc >= 1.88 (darling 0.24.1 / ctutils 0.4.9 MSRV); the 25.05 pin ships rustc 1.86, so enabling ghostd breaks this host's build on the pin. Cure path: G-04 unstable adaptation or a newer-rustc overlay for the ghostd package.
+  # C-03 UN-HELD (Stage 1, 2026-12-25): the G-07 interlock is
+  # cured by the scoped compiler overlay in flake.nix -- the
+  # host stays on the 25.05 pin and ghostd is built with the
+  # locked unstable input's rustc/cargo 1.88.0 through a
+  # 25.05-made rustPlatform (see the ghostdPackage specialArg
+  # there).
+  ghost.ghostd = {
+    enable = true;
+    package = ghostdPackage;
+  };
+
+  # G-10 (grill finding, 2026-12-23; applied Stage 1,
+  # 2026-12-25): no STARTTLS-IMAP listener on this host. The
+  # router matrix forwards 993 only; with enableImap at its
+  # default (true) the module would also listen on 1143 and
+  # open it in the host firewall -- an exposure the spec
+  # never asked for. IMAP on this host is TLS-only.
+  ghost.enableImap = false;
 
   # The D-1081 send path: all non-local outbound mail relays via
   # OCI Email Delivery on 587; Ghost DKIM-signs before the relay

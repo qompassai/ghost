@@ -261,7 +261,36 @@
       # record). Wired for evaluation only.
       nixosConfigurations.mailNas = nixpkgs-25_05.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit blobs; };
+        specialArgs = {
+          inherit blobs;
+          # G-07 cure (Stage 1, 2026-12-25): ghostd's dependency
+          # tree requires rustc >= 1.88 (darling 0.24.1; ctutils
+          # 0.4.9 needs 1.87) and the 25.05 pin ships rustc
+          # 1.86.0, so the host could not build its own control
+          # plane. The host stays on the 25.05 pin: the package
+          # below is built by a rustPlatform made from the 25.05
+          # package set (its stdenv and glibc are the deployment
+          # line's) that borrows only the compiler -- rustc and
+          # cargo 1.88.0 -- from this flake's locked unstable
+          # input. Scoped to the one leaf package and wired in
+          # through the ghostd module's package option
+          # (hosts/mail-nas/configuration.nix).
+          ghostdPackage =
+            let
+              pkgs25 = nixpkgs-25_05.legacyPackages.x86_64-linux;
+              pkgsUnstable = nixpkgs.legacyPackages.x86_64-linux;
+              rustPlatform = pkgs25.makeRustPlatform {
+                rustc = pkgsUnstable.rustc;
+                cargo = pkgsUnstable.cargo;
+              };
+            in
+            rustPlatform.buildRustPackage {
+              pname = "ghostd";
+              version = "0.1.0";
+              src = ./rust;
+              cargoLock.lockFile = ./rust/Cargo.lock;
+            };
+        };
         modules = [
           (import ./.)
           sops-nix.nixosModules.sops
