@@ -84,7 +84,12 @@ in
                 symbol = "CLAM_VIRUS";
                 type = "clamav";
                 log_clean = true;
-                servers = "${xdgRuntime}/clamav/clamd.sock";
+                # The socket is read from the clamav daemon's
+                # own settings: a hard-coded path here desynced
+                # from the daemon (its LocalSocket is
+                # /run/clamav/clamd.ctl) and rspamd failed open,
+                # delivering virus mail unscanned.
+                servers = "${config.services.clamav.daemon.settings.LocalSocket}";
                 scan_mime_parts = false;
               }
             '';
