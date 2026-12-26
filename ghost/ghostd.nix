@@ -8,9 +8,14 @@
 # on the post-quantum VPN interface facts (SPEC.md OD-1):
 # while `vpnBindAddress` is null the daemon serves its
 # local channels only and `--serve-net` refuses.
-{ config, lib, pkgs, ... }:
+{ options, config, lib, pkgs, ... }:
 let
   cfg = config.ghost.ghostd;
+  # Dovecot unit name is pin-dependent; see ghost/dovecot.nix.
+  dovecotUnitName =
+    if options.services.dovecot2 ? "hasNewUnitName"
+    then "dovecot"
+    else "dovecot2";
 in
 {
   options.ghost.ghostd = {
@@ -91,7 +96,7 @@ in
       wantedBy = [ "multi-user.target" ];
       after = [
         "network-online.target"
-        "dovecot2.service"
+        "${dovecotUnitName}.service"
         "postfix.service"
         "rspamd.service"
       ];

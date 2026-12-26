@@ -106,6 +106,14 @@ let
     ++ lib.optional cfg.fullTextSearch.enable pkgs.dovecot-fts-flatcurve;
   haveDovecotModulesOption = options.services.dovecot2 ? "modules"
     && (options.services.dovecot2.modules.visible or true);
+  # The unstable pin's dovecot module renamed its systemd unit
+  # from dovecot2.service to dovecot.service and marks the fact
+  # with the inspectable hasNewUnitName option (added upstream
+  # for this project); the 25.05 pin's unit is dovecot2.service.
+  dovecotUnitName =
+    if options.services.dovecot2 ? "hasNewUnitName"
+    then "dovecot"
+    else "dovecot2";
   ftsPluginSettings = {
     fts = "flatcurve";
     fts_languages = listToLine cfg.fullTextSearch.languages;
@@ -347,7 +355,7 @@ in
         }
         (lib.mkIf haveDovecotModulesOption { modules = dovecotModules; })
       ];
-      systemd.services.dovecot2 = {
+      systemd.services.${dovecotUnitName} = {
         preStart = ''
           ${genPasswdScript}
         '' + (lib.optionalString cfg.ldap.enable setPwdInLdapConfFile);

@@ -2,7 +2,7 @@
 # Qompass AI Ghost Systemd
 # Copyright (C) 2025 Qompass AI, All rights reserved
 ####################################################
-{ config, pkgs, lib, ... }:
+{ options, config, pkgs, lib, ... }:
 let
   cfg = config.ghost;
   certificatesDeps =
@@ -12,6 +12,11 @@ let
       [ "ghost-selfsigned-certificate.service" ]
     else
       [ "acme-finished-${cfg.fqdn}.target" ];
+  # Dovecot unit name is pin-dependent; see ghost/dovecot.nix.
+  dovecotUnitName =
+    if options.services.dovecot2 ? "hasNewUnitName"
+    then "dovecot"
+    else "dovecot2";
 in
 {
   config = with cfg; lib.mkIf enable {
@@ -37,7 +42,7 @@ in
         PrivateTmp = true;
       };
     };
-    systemd.services.dovecot2 = {
+    systemd.services.${dovecotUnitName} = {
       wants = certificatesDeps;
       after = certificatesDeps;
       preStart = let
@@ -58,10 +63,10 @@ in
 
     systemd.services.postfix = {
       wants = certificatesDeps;
-      after = [ "dovecot2.service" ]
+      after = [ "${dovecotUnitName}.service" ]
         ++ lib.optional cfg.dkimSigning "rspamd.service"
         ++ certificatesDeps;
-      requires = [ "dovecot2.service" ]
+      requires = [ "${dovecotUnitName}.service" ]
         ++ lib.optional cfg.dkimSigning "rspamd.service";
     };
   };
