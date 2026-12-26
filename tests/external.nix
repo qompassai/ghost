@@ -29,6 +29,10 @@
             "example2.com"
           ];
           rewriteMessageId = true;
+          # The size subtest below reads an RSA key back with
+          # openssl; the fork default key type is ed25519, so
+          # this host opts into RSA explicitly.
+          dkimKeyType = "rsa";
           dkimKeyBits = 1535;
           dmarcReporting = {
             enable = true;
@@ -91,7 +95,7 @@
         test-imap-spam = pkgs.writeScriptBin "imap-mark-spam" ''
           #!${pkgs.python3.interpreter}
           import imaplib
-          with imaplib.IMAP4_SSL('${serverIP}') as imap:
+          with imaplib.IMAP4_SSL('${serverIP}', 1993) as imap:
             imap.login('user1@example.com', 'user1')
             imap.select()
             status, [response] = imap.search(None, 'ALL')
@@ -115,7 +119,7 @@
         test-imap-ham = pkgs.writeScriptBin "imap-mark-ham" ''
           #!${pkgs.python3.interpreter}
           import imaplib
-          with imaplib.IMAP4_SSL('${serverIP}') as imap:
+          with imaplib.IMAP4_SSL('${serverIP}', 1993) as imap:
             imap.login('user1@example.com', 'user1')
             imap.select('Junk')
             status, [response] = imap.search(None, 'ALL')
@@ -145,7 +149,7 @@
 
           [_, mailbox, needle] = sys.argv
 
-          with imaplib.IMAP4_SSL('${serverIP}') as imap:
+          with imaplib.IMAP4_SSL('${serverIP}', 1993) as imap:
             imap.login('user1@example.com', 'user1')
             imap.select(mailbox)
             status, [response] = imap.search(None, 'BODY', repr(needle))
@@ -177,7 +181,7 @@
         environment.etc = {
           "root/.fetchmailrc" = {
             text = ''
-              poll ${serverIP} with proto IMAP
+              poll ${serverIP} with proto IMAP port 1143
               user 'user1@example.com' there with password 'user1' is 'root' here
               mda procmail
             '';
@@ -185,7 +189,7 @@
           };
           "root/.fetchmailRcLowQuota" = {
             text = ''
-              poll ${serverIP} with proto IMAP
+              poll ${serverIP} with proto IMAP port 1143
               user 'lowquota@example.com' there with password 'user2' is 'root' here
               mda procmail
             '';
@@ -381,7 +385,7 @@
 
     with subtest("dkim has user-specified size"):
         server.succeed(
-            "openssl rsa -in /var/dkim/example.com.mail.key -text -noout | grep 'Private-Key: (1535 bit'"
+            "openssl rsa -in /var/lib/ghost/dkim/example.com.mail.key -text -noout | grep 'Private-Key: (1535 bit'"
         )
 
     with subtest("dkim singing, multiple domains"):
