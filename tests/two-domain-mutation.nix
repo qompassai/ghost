@@ -48,8 +48,10 @@ in
     machine.wait_for_open_port(1993)
 
     # Control sanity: in-domain submission still works as the
-    # human login's own identity.
-    machine.succeed(
+    # human login's own identity. Retried like two-domain.nix's
+    # first probe: the rspamd milter tempfails (451) while it
+    # loads. (A duplicate sanity delivery is harmless.)
+    machine.wait_until_succeeds(
         "smtp-probe --port 587 --starttls --user map@qompass.ai "
         "--password-file ${qompassPasswordFile} --from map@qompass.ai "
         "--to map@qompass.ai --subject mutation-sanity")
