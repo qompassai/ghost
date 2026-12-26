@@ -330,7 +330,7 @@ in
     machine.wait_for_unit("dnsmasq.service")
 
     # Relay wiring is rendered as configured.
-    machine.succeed("grep -E '^relayhost = \\[127.0.0.1\\]:2525' /etc/postfix/main.cf")
+    machine.succeed("grep -A1 -E '^relayhost =' /etc/postfix/main.cf | grep -F '[127.0.0.1]:2525'")
 
     # --- Validation: per-domain alias expansion ---
     # The first probe doubles as the stack-readiness gate: the

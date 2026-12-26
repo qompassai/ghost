@@ -160,9 +160,9 @@
   time.timeZone = "UTC";
 
   # Pinned release line for the deployment (cutover packet, Stage
-  # 1: deploy from the pinned 25.05 line; the incumbent tree does
-  # not evaluate on its pinned unstable nixpkgs — the removed
-  # services.postfix.networksStyle option — so 25.05 is the only
-  # line this host is composed from).
+  # 1: deploy from the pinned 25.05 line, whose VM-test evidence
+  # the plan stands on. The tree also evaluates on the unstable
+  # pin since the G-04 cure (2026-12-25); this host stays on
+  # 25.05 by the plan's sequencing, not by an eval constraint.)
   system.stateVersion = "25.05";
 }

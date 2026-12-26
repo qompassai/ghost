@@ -2,11 +2,19 @@
 # Qompass AI Ghost Postfix
 # Copyright (C) 2025 Qompass AI, All rights reserved
 ####################################################
-{ config, pkgs, lib, ... }:
+{ options, config, pkgs, lib, ... }:
 with (import ./common.nix { inherit config pkgs lib; });
 let
   inherit (lib.strings) concatStringsSep;
   cfg = config.ghost;
+  # The unstable pin's postfix module declares relayhost (as
+  # settings.main.relayhost) a list of strings; the 25.05 pin
+  # renders config values untyped and takes the plain string.
+  # Presence of the settings option is the pin discriminator.
+  relayDestination =
+    if options.services.postfix ? "settings"
+    then [ "[${cfg.relay.host}]:${toString cfg.relay.port}" ]
+    else "[${cfg.relay.host}]:${toString cfg.relay.port}";
   mergeLookupTables = tables: lib.zipAttrsWith (_: v: lib.flatten v) tables;
   valiases_postfix = mergeLookupTables (lib.flatten (lib.mapAttrsToList
     (name: value:
@@ -166,7 +174,6 @@ in
       services.postfix = {
         enable = true;
         hostname = "${sendingFqdn}";
-        networksStyle = "host";
         mapFiles."valias" = valiases_file;
         mapFiles."regex_valias" = regex_valiases_file;
         mapFiles."vaccounts" = vaccounts_file;
@@ -177,18 +184,32 @@ in
         mapFiles."relay_sasl_passwd" =
           lib.mkIf (cfg.relay.enable && cfg.relay.passwordMapFile != null)
             cfg.relay.passwordMapFile;
-        sslCert = certificatePath;
-        sslKey = keyPath;
         enableSubmission = cfg.enableSubmission;
         enableSubmissions = cfg.enableSubmissionSsl;
         virtual = lookupTableToString
           (mergeLookupTables [ all_valiases_postfix catchAllPostfix forwards ]);
         config = {
+          # Dual-pin note (G-04 cure, 2026-12-25): the upstream
+          # postfix module rewrite (the flake's unstable pin)
+          # removed the services.postfix.networksStyle, sslCert
+          # and sslKey options, so the main.cf keys those options
+          # used to generate are set directly here. On the 25.05
+          # pin this renders identical main.cf settings (the old
+          # options only ever fed these keys, at mkDefault
+          # priority); on the unstable pin, config is renamed to
+          # settings.main, where mynetworks_style is a declared
+          # option and the tls file keys pass through the
+          # freeform settings.
+          mynetworks_style = "host";
+          smtpd_tls_cert_file = certificatePath;
+          smtpd_tls_key_file = keyPath;
+          smtp_tls_cert_file = certificatePath;
+          smtp_tls_key_file = keyPath;
           mydestination = "";
           recipient_delimiter = cfg.recipientDelimiter;
           smtpd_banner = "${fqdn} ESMTP NO UCE";
           disable_vrfy_command = true;
-          message_size_limit = toString cfg.messageSizeLimit;
+          message_size_limit = cfg.messageSizeLimit;
           virtual_uid_maps = "static:5000";
           virtual_gid_maps = "static:5000";
           virtual_mailbox_base = mailDirectory;
@@ -277,7 +298,7 @@ in
           # postmaps it with the other lookup tables). Local
           # domains are not affected: the virtual transport still
           # delivers them to Dovecot LMTP.
-          relayhost = "[${cfg.relay.host}]:${toString cfg.relay.port}";
+          relayhost = relayDestination;
           smtp_sasl_auth_enable = "yes";
           smtp_sasl_password_maps = mappedFile "relay_sasl_passwd";
           smtp_sasl_security_options = "noanonymous";
